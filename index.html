@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Second Chance Spotlight: an explainable long-stay-risk model and fairness-capped donor matching pool for overlooked shelter pets. Static demo, simulated payments.">
+<title>Second Chance Spotlight — AI Fur Good</title>
+<style>
+:root{--ink:#2b2118;--muted:#55483c;--bg:#fff8f0;--card:#fff;--brand:#a63d00;--brand-dark:#7c2d00;--accent:#e86a33;--soft:#ffe3d3;--line:#e5d5c5;--ok:#0f6b2f;--focus:#0b4fd6}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--focus);padding:10px 14px;z-index:10}
+.skip:focus{left:8px;top:8px}
+header{padding:28px 20px 18px;background:#3b2416;color:#fff}
+header .wrap,main,footer .wrap{max-width:1080px;margin:auto}
+header h1{margin:0 0 6px;font-size:clamp(1.6rem,5vw,2.4rem)}
+header p{margin:0 0 14px;max-width:46rem}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:#fff;background:#5a3822;border:1px solid #8a5a38;border-radius:99px;padding:8px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#6e452a}
+main{padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 12px #0002;margin:14px 0}
+.grid .card,.grid2 .card{margin:0}
+h2{margin-top:0}h3{margin-bottom:6px}
+.bar{height:12px;background:#f0e2d4;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font:inherit;font-weight:600;min-height:44px}
+button:hover{background:var(--brand-dark)}
+button.secondary{background:#fff;color:var(--brand-dark);border:2px solid var(--brand)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #8a7a6a;font:inherit;width:100%;max-width:340px;background:#fff;color:var(--ink)}
+textarea{max-width:100%}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:6px 18px;align-items:end}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin:0}
+legend{font-weight:700;padding:0 6px}
+.small{font-size:.92em;color:var(--muted)}
+.ok{color:var(--ok);font-weight:700}
+.tag{background:var(--soft);border-radius:99px;padding:2px 10px;font-size:.85em;font-weight:600}
+.update{background:#fff3cd;border:1px dashed #9a7b00;border-radius:10px;padding:10px 12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+caption{text-align:left;font-weight:700;padding:6px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th[scope=col]{background:#fdf0e4}
+ol.flow{padding-left:1.4rem}ol.flow li{margin:10px 0}
+canvas#cardCanvas{width:min(270px,100%);height:auto;border:1px solid var(--line);border-radius:12px;background:#fff8f0}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (max-width:640px){main{padding:12px}header{padding:20px 14px 14px}.card{padding:14px}input,select{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap">
+<h1>🐾 Second Chance Spotlight</h1>
+<p>Find the pets most likely to be overlooked — then fairly match sponsor money to their care. A tiny explainable model runs entirely in your browser; payments in this demo are simulated.</p>
+<nav aria-label="Page sections">
+<a href="#allocator">Matching pool</a><a href="#try">Try the model</a><a href="#spotlight">Spotlight pets</a><a href="#share">Share a card</a><a href="#cost">Cost per 1,000 users</a><a href="#evidence">Evidence</a><a href="#journeys">Shelter &amp; donor journeys</a>
+</nav>
+</div></header>
+<main id="main">
+
+<section class="card" id="allocator" aria-labelledby="allocator-h">
+<h2 id="allocator-h">How it works</h2>
+<ol>
+<li>A tiny explainable model, trained on 14,993 real PetFinder starter profiles, estimates long-stay risk in your browser. No server, no black-box LLM in the money path.</li>
+<li>Donors fund a shared matching pool (simulated checkout here).</li>
+<li>A fairness-capped allocator spreads it across shelters: urgent, overlooked pets first; no shelter captures the pool, and no pet receives more than its stated care need.</li>
+</ol>
+<div class="formgrid">
+<div><label for="pool">Matching pool (RM)</label><input id="pool" type="number" value="1000" min="0" step="10" inputmode="decimal"></div>
+<div><label for="cap">Per-shelter cap (% of pool)</label><input id="cap" type="number" value="45" min="1" max="100" step="1" inputmode="decimal"></div>
+<div><button type="button" id="allocateBtn">Allocate fairly</button></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="small" id="impact"></p>
+</section>
+
+<section class="card" id="try" aria-labelledby="try-h">
+<h2 id="try-h">Try the model on a new pet</h2>
+<div class="formgrid">
+<div><label for="f_type">Species</label><select id="f_type"><option value="2">Cat</option><option value="1">Dog</option></select></div>
+<div><label for="f_age">Age (months)</label><input id="f_age" type="number" value="36" min="0" max="300" inputmode="numeric"></div>
+<div><label for="f_photo">Photos on listing</label><input id="f_photo" type="number" value="1" min="0" max="30" inputmode="numeric"></div>
+<div><label for="f_words">Description words</label><input id="f_words" type="number" value="25" min="0" max="2000" inputmode="numeric"></div>
+<div><label for="f_health">Health</label><select id="f_health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></div>
+<div><button type="button" id="tryBtn">Estimate risk</button></div>
+</div>
+<p id="tryout" role="status" aria-live="polite"></p>
+<p class="small">Photo coach (from 9,912 Pawpularity profiles): photo metadata alone does not predict popularity (CV RMSE 20.594 vs 20.591 mean baseline) — so we do <b>not</b> sell a fake photo score. We prompt for the basics shelters control: add photos (0-photo pets had a 72.4% long-stay rate vs 47.1% with 3–5 photos), a clear face, no blur, and a fuller description. Image-embedding scoring is the roadmap premium feature. Measured update: MobileNetV2 image embeddings (6,000 first photos) improved adoption-risk ranking by +0.027/+0.026 AUC over tabular-only on the same subset/folds; Pawpularity image scoring still needs the Kaggle-hosted photos.</p>
+</section>
+
+<h2 id="spotlight">Spotlight pets <span class="small">(illustrative profiles, scored live by the real trained model)</span></h2>
+<section id="pets" class="grid" aria-label="Spotlight pet cards"></section>
+
+<section class="card" id="share" aria-labelledby="share-h">
+<h2 id="share-h">Share a spotlight card</h2>
+<p>Community sharing is free reach: pick a pet, copy the post text, or download a ready-to-post card image (1080 × 1350 PNG, generated locally on a canvas — nothing is uploaded).</p>
+<div class="formgrid">
+<div><label for="sharePet">Pet</label><select id="sharePet"></select></div>
+</div>
+<label for="shareText">Post text (editable before copying)</label>
+<textarea id="shareText" rows="6"></textarea>
+<div class="btnrow">
+<button type="button" id="copyBtn">Copy post text</button>
+<button type="button" id="downloadBtn" class="secondary">Download card image (PNG)</button>
+</div>
+<p id="shareStatus" role="status" aria-live="polite"></p>
+<canvas id="cardCanvas" width="1080" height="1350" role="img" aria-label="Preview of the downloadable spotlight card for the selected pet"></canvas>
+<p class="small">Card preview above; the download is the full-resolution version. Demo pet profiles are illustrative — in production the card is generated from a verified shelter listing.</p>
+</section>
+
+<section class="card" id="cost" aria-labelledby="cost-h">
+<h2 id="cost-h">Operating cost per 1,000 users — estimator</h2>
+<p>Static hosting plus in-browser inference means infrastructure is not the main cost; payment-provider fees are. Change any assumption and the maths updates. <b>Defaults are stated assumptions for illustration, not provider quotes:</b> 5% of users donate, average donation RM50, payment fee 3% with no fixed fee, infrastructure RM0 per 1,000 users while inside a free static-hosting tier (verify current free-tier limits at deploy time; raise the infra input to stress-test).</p>
+<fieldset>
+<legend>Assumptions (all editable)</legend>
+<div class="formgrid">
+<div><label for="c_users">Users per month</label><input id="c_users" type="number" value="1000" min="0" step="100" inputmode="numeric"></div>
+<div><label for="c_donation">Average donation (RM)</label><input id="c_donation" type="number" value="50" min="0" step="5" inputmode="decimal"></div>
+<div><label for="c_rate">Share of users who donate (%)</label><input id="c_rate" type="number" value="5" min="0" max="100" step="0.5" inputmode="decimal"></div>
+<div><label for="c_fee">Payment fee rate (%)</label><input id="c_fee" type="number" value="3" min="0" max="100" step="0.1" inputmode="decimal"></div>
+<div><label for="c_fixed">Fixed fee per donation (RM)</label><input id="c_fixed" type="number" value="0" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="c_infra">Infrastructure per 1,000 users (RM)</label><input id="c_infra" type="number" value="0" min="0" step="0.5" inputmode="decimal"></div>
+</div>
+</fieldset>
+<div class="tablewrap">
+<table aria-describedby="cost-note">
+<caption>Estimated monthly economics under the assumptions above</caption>
+<thead><tr><th scope="col">Line</th><th scope="col">Total</th><th scope="col">Per 1,000 users</th></tr></thead>
+<tbody id="costRows"></tbody>
+</table>
+</div>
+<p class="small" id="cost-note">Formula: donors = users × donor share; gross = donors × average donation; fees = gross × fee rate + donors × fixed fee; infra = users ÷ 1,000 × infra-per-1,000; net to shelters = gross − fees − infra. Excludes staff, shelter verification, taxes, refunds/chargebacks and any paid domain. Production payments run through a licensed provider; the platform never holds card data. Defaults are stated assumptions, not a provider quote; final submission will name the chosen provider's published rates.</p>
+</section>
+
+<section class="card" id="evidence" aria-labelledby="evidence-h">
+<h2 id="evidence-h">Evidence, honestly</h2>
+
+<h3>Model performance (real starter data, 5-fold CV)</h3>
+<div class="tablewrap">
+<table>
+<caption>Tabular + listing-completeness ridge logistic models, n = 14,993 adoption profiles</caption>
+<thead><tr><th scope="col">Target</th><th scope="col">Base rate</th><th scope="col">AUC</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">Top-decile actual rate (lift)</th><th scope="col">Bottom-decile rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Long-stay, 31+ days</th><td>49.7%</td><td>0.6612</td><td>0.6533</td><td>0.2305</td><td>73.3% (1.47×)</td><td>27.0%</td></tr>
+<tr><th scope="row">Slowest, 90+ days / not adopted</th><td>28.0%</td><td>0.7177</td><td>0.5336</td><td>0.1786</td><td>56.0% (2.00×)</td><td>6.3%</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pawpularity photo metadata alone (12 binary labels + interactions, n = 9,912): CV RMSE <b>20.594</b> vs mean baseline <b>20.591</b> — a negative result. We therefore ship no metadata photo score; image-embedding scoring is the premium roadmap. Image embeddings did improve adoption ranking: tabular+image AUC 0.6801/0.7401 vs tabular 0.6527/0.7140 (n=6,000 same folds, Δ +0.027/+0.026, bootstrap CI excludes zero). Pawpularity image RMSE is not yet measured — its photos are Kaggle-login gated locally.</p>
+
+<h3>Calibration</h3>
+<p>Brier scores above (0.2305 long-stay, 0.1786 slowest) summarise probability accuracy, but a reliability curve is the honest check before quoting a pet's percentage to donors.</p>
+<p>Calibration audit (nested CV): raw probabilities are already well calibrated, ECE(10 bins) 0.010–0.017 across models/targets. Platt scaling gives a small logloss gain (e.g. 0.5863→0.5859 long-stay, 0.4116→0.4114 slowest, enhanced model) and is adopted; isotonic lowered ECE but worsened logloss/Brier/AUC, so it is not used. Full reliability tables: docs/CALIBRATION_FAIRNESS.md.</p>
+
+<h3>Fairness</h3>
+<p>Observed long-stay base rates already differ by group (dogs 53.7% vs cats 45.1%; age ≤2 months 38.9%, 6–24 months ≈62.7%, &gt;60 months 58.2%; serious health issues 73.5% vs healthy 49.5%). Base-rate gaps are why the allocator caps each shelter's share and ranks by need-adjusted risk — but that is a design choice, not yet a measured fairness result.</p>
+<p>Fairness audit: dogs are 54.2% of listings but 76.7% of the top risk decile (selection rate 14.1% vs cats 5.1%); a simulated 80% species floor cuts dog share to 63.4% at only 0.6pp realised-rate cost. Serious-health pets are under-scored (mean prediction 0.630 vs 0.735 base rate, n=34) — mitigated by a health channel/human review, not by tuning on 34 rows. A 2% per-rescuer allocator cap is near-free (coverage 742→771 rescuers, no realised-rate loss). Young kittens get a 10–20% exploration slot against feedback loops.</p>
+<p class="small">Coefficients are associational (e.g. sterilised/vaccinated status is confounded with age and rescue channel). Reasons shown to shelters cite only controllable listing factors plus age/health — never causal advice such as “sterilising slows adoption”.</p>
+
+<h3>Cost</h3>
+<p>One static file, client-side inference, no backend, no API keys: marginal infrastructure cost per extra user is near zero inside free static-hosting tiers, so payment fees dominate — see the estimator above with editable assumptions.</p>
+<p>Cost structure: static hosting + in-browser inference = RM0 infra per 1,000 users inside free tiers at demo scale; payment-provider fees dominate (illustrative 3% scenario above). Final provider fee schedule will be named at submission; gross vs net is always shown.</p>
+<p class="small">Demo profiles are illustrative; model coefficients and metrics are from real starter data. Simulated payments only. Production: donor → licensed payment provider → verified shelter payout; duplicate-pet checks, velocity limits, human review queue.</p>
+</section>
+
+<section id="journeys" aria-labelledby="journeys-h">
+<h2 id="journeys-h">How shelters and donors use it</h2>
+<div class="grid2">
+<article class="card">
+<h3>Shelter onboarding</h3>
+<ol class="flow">
+<li><b>Verify the shelter</b> — registration details and payout account checked by a human before any listing can receive money.</li>
+<li><b>Import or add pets</b> — species, age, health, photos and description; duplicate-pet checks run on import.</li>
+<li><b>See the spotlight ranking</b> — each pet's long-stay risk with plain-language reasons (few photos, thin description, adult/senior, health needs).</li>
+<li><b>Fix what you control</b> — photo/description prompts from the coach; re-score instantly in the browser.</li>
+<li><b>Receive matched funds</b> — pool allocations respect the per-shelter cap and each pet's care need; payout via the licensed provider with a per-pet statement.</li>
+<li><b>Report outcomes</b> — adopted / still waiting updates close the loop for donors and for model monitoring.</li>
+</ol>
+</article>
+<article class="card">
+<h3>Donor journey</h3>
+<ol class="flow">
+<li><b>Discover overlooked pets</b> — spotlight cards ranked by long-stay risk, not by cutest photo.</li>
+<li><b>Understand the why</b> — every card shows its risk and reasons; evidence and limitations are on this page, not hidden.</li>
+<li><b>Sponsor a pet or the pool</b> — simulated checkout in this demo; production uses a licensed payment provider, platform never holds card data.</li>
+<li><b>See the fair split</b> — the allocator shows exactly which pets and shelters the pool reached, caps included.</li>
+<li><b>Share the card</b> — copy the post text or download the spotlight image to bring in the next donor at zero media cost.</li>
+<li><b>Get the outcome</b> — adoption updates for funded pets; gross, fees and net stated honestly.</li>
+</ol>
+</article>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<p class="small" style="color:#f3e2d3">Second Chance Spotlight — demo for the PetFinder.my AI Fur Good hackathon. Static single file, no external requests, no API keys, simulated payments. Model metrics from real starter data (see Evidence); image/calibration/fairness audits are measured and summarised in Evidence; live URL is added at deployment.</p>
+</div></footer>
+
+<script>
+"use strict";
+const MODEL={"long_stay_31plus": {"cv_metrics": {"auc": 0.6612, "logloss": 0.6533, "brier": 0.2305, "base_rate": 0.4973, "lambda": 0.1, "top_decile_rate": 0.7327, "top_decile_lift": 1.47, "bottom_decile_rate": 0.27}, "bias": -0.0104, "means": {"age_log": 1.785, "is_dog": 0.5424, "fee_log": 0.6793, "photo_amt": 3.8892, "has_video": 0.0383, "desc_len_log": 5.346, "desc_words_log": 3.6884, "vaccinated_yes": 0.3934, "dewormed_yes": 0.5601, "sterilized_yes": 0.2068, "health_minor": 0.0321, "health_major": 0.0023, "quantity_log": 0.8621, "maturity_size": 1.862, "fur_length": 1.4675, "is_male": 0.3692, "mixed_breed": 0.1815, "color_count": 1.9945, "age_sq": 4.2267, "no_photo": 0.0227, "few_photos": 0.3958, "no_desc": 0.0399, "free_pet": 0.8446, "adult": 0.2501, "senior": 0.0394, "has_name": 0.9137}, "sds": {"age_log": 1.0201, "is_dog": 0.4982, "fee_log": 1.654, "photo_amt": 3.4877, "has_video": 0.1919, "desc_len_log": 1.0822, "desc_words_log": 1.045, "vaccinated_yes": 0.4885, "dewormed_yes": 0.4964, "sterilized_yes": 0.405, "health_minor": 0.1762, "health_major": 0.0476, "quantity_log": 0.3558, "maturity_size": 0.5479, "fur_length": 0.599, "is_male": 0.4826, "mixed_breed": 0.3854, "color_count": 0.7687, "age_sq": 4.7681, "no_photo": 0.1491, "few_photos": 0.489, "no_desc": 0.1957, "free_pet": 0.3623, "adult": 0.433, "senior": 0.1946, "has_name": 0.2808}, "weights_standardized": {"age_log": 1.2773, "is_dog": 0.1723, "fee_log": -0.1282, "photo_amt": 0.1065, "has_video": -0.0054, "desc_len_log": -0.0179, "desc_words_log": -0.0931, "vaccinated_yes": 0.0585, "dewormed_yes": -0.0494, "sterilized_yes": 0.1846, "health_minor": 0.0557, "health_major": 0.0493, "quantity_log": 0.1785, "maturity_size": 0.0316, "fur_length": -0.1811, "is_male": -0.1268, "mixed_breed": -0.1008, "color_count": 0.0019, "age_sq": -0.9189, "no_photo": 0.1469, "few_photos": 0.0722, "no_desc": -0.0537, "free_pet": -0.1443, "adult": -0.0726, "senior": -0.0122, "has_name": -0.03}}, "slowest_90plus": {"cv_metrics": {"auc": 0.7177, "logloss": 0.5336, "brier": 0.1786, "base_rate": 0.2799, "lambda": 1, "top_decile_rate": 0.56, "top_decile_lift": 2.0, "bottom_decile_rate": 0.0627}, "bias": -1.0874, "means": {"age_log": 1.785, "is_dog": 0.5424, "fee_log": 0.6793, "photo_amt": 3.8892, "has_video": 0.0383, "desc_len_log": 5.346, "desc_words_log": 3.6884, "vaccinated_yes": 0.3934, "dewormed_yes": 0.5601, "sterilized_yes": 0.2068, "health_minor": 0.0321, "health_major": 0.0023, "quantity_log": 0.8621, "maturity_size": 1.862, "fur_length": 1.4675, "is_male": 0.3692, "mixed_breed": 0.1815, "color_count": 1.9945, "age_sq": 4.2267, "no_photo": 0.0227, "few_photos": 0.3958, "no_desc": 0.0399, "free_pet": 0.8446, "adult": 0.2501, "senior": 0.0394, "has_name": 0.9137}, "sds": {"age_log": 1.0201, "is_dog": 0.4982, "fee_log": 1.654, "photo_amt": 3.4877, "has_video": 0.1919, "desc_len_log": 1.0822, "desc_words_log": 1.045, "vaccinated_yes": 0.4885, "dewormed_yes": 0.4964, "sterilized_yes": 0.405, "health_minor": 0.1762, "health_major": 0.0476, "quantity_log": 0.3558, "maturity_size": 0.5479, "fur_length": 0.599, "is_male": 0.4826, "mixed_breed": 0.3854, "color_count": 0.7687, "age_sq": 4.7681, "no_photo": 0.1491, "few_photos": 0.489, "no_desc": 0.1957, "free_pet": 0.3623, "adult": 0.433, "senior": 0.1946, "has_name": 0.2808}, "weights_standardized": {"age_log": 1.9095, "is_dog": 0.1067, "fee_log": -0.1092, "photo_amt": -0.1337, "has_video": -0.0138, "desc_len_log": -0.5224, "desc_words_log": 0.317, "vaccinated_yes": 0.0339, "dewormed_yes": -0.1207, "sterilized_yes": 0.1913, "health_minor": 0.0592, "health_major": 0.0258, "quantity_log": 0.3067, "maturity_size": 0.0077, "fur_length": -0.1762, "is_male": -0.0884, "mixed_breed": -0.2177, "color_count": -0.0071, "age_sq": -1.3291, "no_photo": 0.1843, "few_photos": 0.0475, "no_desc": -0.1746, "free_pet": -0.1714, "adult": -0.0986, "senior": -0.0562, "has_name": -0.0655}}};
+/*PURE-START*/
+function clampNum(v,lo,hi){v=Number(v);if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))}
+function features(p){const age=Math.min(p.age,240),words=p.words||0;
+ return {age_log:Math.log1p(age),is_dog:p.type==1?1:0,fee_log:Math.log1p(Math.min(p.fee||0,2000)),
+ photo_amt:Math.min(p.photo,30),has_video:p.video?1:0,desc_len_log:Math.log1p(words*6),desc_words_log:Math.log1p(words),
+ vaccinated_yes:p.vacc?1:0,dewormed_yes:p.dew?1:0,sterilized_yes:p.ster?1:0,
+ health_minor:p.health==2?1:0,health_major:p.health==3?1:0,quantity_log:Math.log1p(p.qty||1),
+ maturity_size:p.size||2,fur_length:p.fur||1,is_male:p.male?1:0,mixed_breed:p.mixed?1:0,
+ color_count:p.colors||1,age_sq:Math.log1p(age)**2,no_photo:p.photo==0?1:0,few_photos:p.photo<=2?1:0,
+ no_desc:words<4?1:0,free_pet:(p.fee||0)==0?1:0,adult:age>=12?1:0,senior:age>=60?1:0,has_name:1}}
+function riskWith(model,p,key){const m=model[key],f=features(p);let z=m.bias;
+ for(const k in m.weights_standardized)z+=m.weights_standardized[k]*(f[k]-m.means[k])/m.sds[k];
+ return 1/(1+Math.exp(-z))}
+/* Fairness-capped allocator: highest score first; per-shelter cap and per-pet
+   need are hard limits; anything the caps block stays unallocated (reported,
+   never silently forced out). items: [{shelter, need, score}] */
+function allocatePool(items,pool,capPct){
+ pool=clampNum(pool,0,1e9);capPct=clampNum(capPct,0,100);
+ const cap=pool*capPct/100,byShelter={},alloc={};let remaining=pool;
+ const order=items.map((p,i)=>[p.score,i]).sort((a,b)=>b[0]-a[0]);
+ for(const pair of order){const i=pair[1];if(remaining<=0)break;const p=items[i];
+  const room=Math.max(0,cap-(byShelter[p.shelter]||0));
+  const give=Math.min(remaining,Math.max(0,p.need||0),room);
+  if(give>0){alloc[i]=give;byShelter[p.shelter]=(byShelter[p.shelter]||0)+give;remaining-=give}}
+ return {alloc:alloc,byShelter:byShelter,allocated:pool-remaining,unallocated:remaining,cap:cap}}
+/* Cost model: every input is an explicit, editable assumption. */
+function costModel(o){
+ const users=clampNum(o.users,0,1e12),donation=clampNum(o.avgDonation,0,1e9);
+ const donorRate=clampNum(o.donorRatePct,0,100)/100,feeRate=clampNum(o.feePct,0,100)/100;
+ const fixed=clampNum(o.fixedFee,0,1e6),infraPer1000=clampNum(o.infraPer1000,0,1e9);
+ const donors=users*donorRate,gross=donors*donation;
+ const fees=gross*feeRate+donors*fixed,infra=users/1000*infraPer1000;
+ const net=gross-fees-infra,per1000=function(x){return users>0?x/users*1000:0};
+ return {users:users,donors:donors,gross:gross,fees:fees,infra:infra,net:net,
+  grossPer1000:per1000(gross),feesPer1000:per1000(fees),infraPer1000:infraPer1000,
+  netPer1000:per1000(net),costSharePct:gross>0?(fees+infra)/gross*100:0}}
+function reasonsFor(p){const r=[];if(p.age>=24)r.push("adult/senior");if(p.photo<=2)r.push("few photos");
+ if(p.words<30)r.push("thin description");if(p.health>1)r.push("health needs");
+ if(!p.vacc)r.push("not vaccinated yet");return r.length?r.join(" · "):"strong listing"}
+function shareTextFor(p,risk90,risk31){
+ return p.emoji+" Meet "+p.name+" — one of the overlooked ones.\n"+
+ "Our explainable model estimates a "+Math.round(risk90*100)+"% chance "+p.name+
+ " waits 90+ days for a home ("+Math.round(risk31*100)+"% for 31+ days): "+reasonsFor(p)+".\n"+
+ "Care need: RM"+p.need+" at "+p.shelter+". Sponsor the matching pool and funds are split fairly across shelters — urgent pets first, no shelter captures the pool.\n"+
+ "#SecondChanceSpotlight #AdoptDontShop (demo profile; simulated payments)"}
+function fmtRM(x){return "RM"+Number(x).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2})}
+/*PURE-END*/
+
+const pets=[
+{name:"Milo",type:2,shelter:"Shelter A",age:96,photo:1,words:12,vacc:1,dew:1,ster:1,health:2,fee:0,need:420,emoji:"🐱",male:1},
+{name:"Bella",type:1,shelter:"Shelter A",age:8,photo:6,words:80,vacc:1,dew:1,ster:0,health:1,fee:100,need:180,emoji:"🐶"},
+{name:"Kopi",type:2,shelter:"Shelter B",age:60,photo:2,words:25,vacc:0,dew:0,ster:1,health:1,fee:0,need:260,emoji:"🐱",male:1},
+{name:"Raja",type:1,shelter:"Shelter C",age:120,photo:1,words:18,vacc:1,dew:1,ster:1,health:3,fee:0,need:520,emoji:"🐶",male:1,size:3},
+{name:"Luna",type:2,shelter:"Shelter B",age:14,photo:5,words:60,vacc:1,dew:1,ster:1,health:1,fee:50,need:150,emoji:"🐱"},
+{name:"Ah Boy",type:1,shelter:"Shelter C",age:48,photo:2,words:30,vacc:0,dew:0,ster:0,health:1,fee:0,need:300,emoji:"🐶",male:1}];
+function risk(p,key){return riskWith(MODEL,p,key)}
+function $(id){return document.getElementById(id)}
+
+function render(alloc){
+ alloc=alloc||{};
+ $("pets").innerHTML=pets.map(function(p,i){
+  const r=risk(p,"slowest_90plus"),l=risk(p,"long_stay_31plus"),pct=Math.round(r*100);
+  return '<article class="card"><h3>'+p.emoji+" "+p.name+'</h3>'+
+  "<p>"+(p.type==1?"Dog":"Cat")+" · "+p.shelter+" · "+p.age+" months</p>"+
+  "<p><b>90+ day risk "+pct+"%</b> · 31+ day risk "+Math.round(l*100)+"%</p>"+
+  '<div class="bar" role="progressbar" aria-label="90+ day long-stay risk for '+p.name+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
+  '<p class="small">'+reasonsFor(p)+"</p><p>Care need RM"+p.need+"</p>"+
+  '<p class="ok">'+(alloc[i]?"Matched RM"+alloc[i].toFixed(0):"")+"</p>"+
+  '<div class="btnrow"><button type="button" data-sponsor="'+i+'">Sponsor (simulated)</button>'+
+  '<button type="button" class="secondary" data-share="'+i+'">Share card</button></div></article>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-sponsor]"),function(b){
+  b.addEventListener("click",function(){sponsor(+b.getAttribute("data-sponsor"))})});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-share]"),function(b){
+  b.addEventListener("click",function(){selectSharePet(+b.getAttribute("data-share"),true)})});
+}
+function allocate(){
+ const pool=clampNum($("pool").value,0,1e9),capPct=clampNum($("cap").value,1,100);
+ const items=pets.map(function(p){return {shelter:p.shelter,need:p.need,
+  score:risk(p,"slowest_90plus")*(p.health==3?1.25:1)}});
+ const res=allocatePool(items,pool,capPct);
+ render(res.alloc);
+ const helped=Object.keys(res.alloc).length,shelters=Object.keys(res.byShelter).length;
+ $("status").textContent="Allocated RM"+res.allocated.toFixed(0)+" of RM"+pool.toFixed(0)+
+  " across "+helped+" pets / "+shelters+" shelters (per-shelter cap RM"+res.cap.toFixed(0)+")"+
+  (res.unallocated>0.5?"; RM"+res.unallocated.toFixed(0)+" stays in the pool because caps/needs block more — raise the cap or add pets to release it.":".");
+ $("impact").textContent="Impact sketch: RM"+pool.toFixed(0)+" pool → "+helped+
+  " overlooked pets funded toward care; static hosting + in-browser inference keeps marginal infrastructure cost near zero (see the cost estimator below).";
+}
+function sponsor(i){alert("Simulated sponsorship for "+pets[i].name+". No real charge. Production opens a licensed payment checkout.")}
+function tryPet(){
+ const p={type:+$("f_type").value,age:clampNum($("f_age").value,0,300),
+  photo:clampNum($("f_photo").value,0,30),words:clampNum($("f_words").value,0,2000),
+  health:+$("f_health").value,vacc:1,dew:1,ster:1,fee:0};
+ $("tryout").textContent="90+ day risk "+Math.round(risk(p,"slowest_90plus")*100)+
+  "% · 31+ day risk "+Math.round(risk(p,"long_stay_31plus")*100)+
+  "%. Biggest controllable levers: more clear photos, fuller description, complete health/vaccination info.";
+}
+
+/* --- Shareable spotlight card --- */
+function drawCard(p){
+ const c=$("cardCanvas"),x=c.getContext("2d"),W=c.width,H=c.height;
+ const r90=risk(p,"slowest_90plus"),r31=risk(p,"long_stay_31plus");
+ x.fillStyle="#fff8f0";x.fillRect(0,0,W,H);
+ x.fillStyle="#3b2416";x.fillRect(0,0,W,210);
+ x.fillStyle="#fff";x.textAlign="center";
+ x.font="700 64px system-ui,sans-serif";x.fillText("Second Chance Spotlight",W/2,105);
+ x.font="400 40px system-ui,sans-serif";x.fillText("Fund the ones nobody sees",W/2,165);
+ x.font="300px system-ui,sans-serif";x.fillText(p.emoji,W/2,560);
+ x.fillStyle="#2b2118";x.font="700 96px system-ui,sans-serif";x.fillText(p.name,W/2,700);
+ x.font="400 46px system-ui,sans-serif";
+ x.fillText((p.type==1?"Dog":"Cat")+" · "+p.shelter+" · "+p.age+" months",W/2,770);
+ x.fillStyle="#a63d00";x.font="700 72px system-ui,sans-serif";
+ x.fillText(Math.round(r90*100)+"% risk of waiting 90+ days",W/2,880);
+ x.fillStyle="#55483c";x.font="400 44px system-ui,sans-serif";
+ x.fillText(reasonsFor(p),W/2,950);
+ x.fillText("Care need RM"+p.need+" · fair matching pool",W/2,1020);
+ /* risk bar */
+ x.fillStyle="#f0e2d4";x.fillRect(140,1070,W-280,44);
+ x.fillStyle="#e86a33";x.fillRect(140,1070,(W-280)*r90,44);
+ x.fillStyle="#55483c";x.font="400 36px system-ui,sans-serif";
+ x.fillText("Explainable model · demo profile · simulated payments",W/2,1210);
+ x.fillText("#SecondChanceSpotlight #AdoptDontShop",W/2,1270);
+ c.setAttribute("aria-label","Spotlight card for "+p.name+": "+Math.round(r90*100)+
+  "% risk of waiting 90+ days, care need RM"+p.need+" at "+p.shelter);
+ return {r90:r90,r31:r31};
+}
+function selectSharePet(i,scroll){
+ const p=pets[i];$("sharePet").value=String(i);
+ const r=drawCard(p);
+ $("shareText").value=shareTextFor(p,r.r90,r.r31);
+ $("shareStatus").textContent="";
+ if(scroll)$("share").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function copyShareText(){
+ const ta=$("shareText"),done=function(){$("shareStatus").textContent="Post text copied — paste it anywhere."};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand("copy");done()});
+ }else{ta.select();document.execCommand("copy");done()}
+}
+function downloadCard(){
+ const p=pets[+$("sharePet").value];
+ drawCard(p);
+ $("cardCanvas").toBlob(function(blob){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="spotlight-"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  $("shareStatus").textContent="Card image downloaded (1080 × 1350 PNG).";
+ },"image/png");
+}
+
+/* --- Cost estimator --- */
+function renderCost(){
+ const m=costModel({users:$("c_users").value,avgDonation:$("c_donation").value,
+  donorRatePct:$("c_rate").value,feePct:$("c_fee").value,fixedFee:$("c_fixed").value,
+  infraPer1000:$("c_infra").value});
+ const rows=[
+  ["Donors (users × donor share)",m.donors.toLocaleString("en-MY",{maximumFractionDigits:1}),
+   (m.users>0?m.donors/m.users*1000:0).toLocaleString("en-MY",{maximumFractionDigits:1})],
+  ["Gross donations",fmtRM(m.gross),fmtRM(m.grossPer1000)],
+  ["Payment fees",fmtRM(m.fees),fmtRM(m.feesPer1000)],
+  ["Infrastructure",fmtRM(m.infra),fmtRM(m.infraPer1000)],
+  ["Net to shelters",fmtRM(m.net),fmtRM(m.netPer1000)],
+  ["Total cost share of gross",m.costSharePct.toFixed(2)+"%","—"]];
+ $("costRows").innerHTML=rows.map(function(r){
+  return '<tr><th scope="row">'+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("");
+}
+
+$("allocateBtn").addEventListener("click",allocate);
+$("tryBtn").addEventListener("click",tryPet);
+$("copyBtn").addEventListener("click",copyShareText);
+$("downloadBtn").addEventListener("click",downloadCard);
+$("sharePet").innerHTML=pets.map(function(p,i){
+ return '<option value="'+i+'">'+p.emoji+" "+p.name+" ("+p.shelter+")</option>"}).join("");
+$("sharePet").addEventListener("change",function(){selectSharePet(+$("sharePet").value,false)});
+["c_users","c_donation","c_rate","c_fee","c_fixed","c_infra"].forEach(function(id){
+ $(id).addEventListener("input",renderCost)});
+allocate();tryPet();renderCost();
+/* Default share card = highest 90+ day risk pet. */
+selectSharePet(pets.map(function(p,i){return [risk(p,"slowest_90plus"),i]})
+ .sort(function(a,b){return b[0]-a[0]})[0][1],false);
+</script>
+</body>
+</html>
