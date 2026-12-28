@@ -8,8 +8,11 @@
 <style>
 :root{--ink:#2b2118;--muted:#55483c;--bg:#fff8f0;--card:#fff;--brand:#a63d00;--brand-dark:#7c2d00;--accent:#e86a33;--soft:#ffe3d3;--line:#e5d5c5;--ok:#0f6b2f;--focus:#0b4fd6}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--focus);padding:10px 14px;z-index:10}
+p,li,h1,h2,h3,label,legend,caption{overflow-wrap:break-word}
+section[id],h2[id]{scroll-margin-top:12px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--focus);padding:10px 14px;z-index:10;min-height:44px}
 .skip:focus{left:8px;top:8px}
 header{padding:28px 20px 18px;background:#3b2416;color:#fff}
 header .wrap,main,footer .wrap{max-width:1080px;margin:auto}
@@ -23,33 +26,36 @@ main{padding:20px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 12px #0002;margin:14px 0}
 .grid .card,.grid2 .card{margin:0}
+.grid>*,.grid2>*,.formgrid>*{min-width:0}
 h2{margin-top:0}h3{margin-bottom:6px}
 .bar{height:12px;background:#f0e2d4;border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
-button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font:inherit;font-weight:600;min-height:44px}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font:inherit;font-size:max(16px,1rem);font-weight:600;min-height:44px}
 button:hover{background:var(--brand-dark)}
 button.secondary{background:#fff;color:var(--brand-dark);border:2px solid var(--brand)}
 label{display:block;font-weight:600;margin:10px 0 4px}
-input,select,textarea{padding:10px;border-radius:8px;border:1px solid #8a7a6a;font:inherit;width:100%;max-width:340px;background:#fff;color:var(--ink)}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #8a7a6a;font:inherit;font-size:max(16px,1rem);width:100%;max-width:340px;background:#fff;color:var(--ink);min-height:44px}
 textarea{max-width:100%}
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:6px 18px;align-items:end}
-fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin:0}
+.formgrid button{width:100%}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin:0;min-width:0}
 legend{font-weight:700;padding:0 6px}
 .small{font-size:.92em;color:var(--muted)}
 .ok{color:var(--ok);font-weight:700}
 .tag{background:var(--soft);border-radius:99px;padding:2px 10px;font-size:.85em;font-weight:600}
 .update{background:#fff3cd;border:1px dashed #9a7b00;border-radius:10px;padding:10px 12px}
-.tablewrap{overflow-x:auto}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border:1px solid var(--line);border-radius:12px;padding:0 10px}
 table{border-collapse:collapse;width:100%;min-width:520px}
 caption{text-align:left;font-weight:700;padding:6px 0}
-th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th[scope=col]{background:#fdf0e4}
-ol.flow{padding-left:1.4rem}ol.flow li{margin:10px 0}
-canvas#cardCanvas{width:min(270px,100%);height:auto;border:1px solid var(--line);border-radius:12px;background:#fff8f0}
+ol{padding-left:1.4rem}ol.flow li{margin:10px 0}
+canvas#cardCanvas{display:block;width:min(360px,100%);height:auto;margin:12px auto;border:1px solid var(--line);border-radius:12px;background:#fff8f0}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btnrow button{flex:1 1 auto}
 footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-@media (max-width:640px){main{padding:12px}header{padding:20px 14px 14px}.card{padding:14px}input,select{max-width:100%}}
+@media (max-width:640px){main{padding:12px}header{padding:20px 14px 14px}.card{padding:14px}input,select{max-width:100%}nav{gap:6px}nav a{padding:8px 11px;font-size:.9375rem}fieldset{padding:6px 12px 12px}table{min-width:480px;font-size:.9375rem}th,td{padding:8px 6px}table.cost-table{min-width:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -67,7 +73,7 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <section class="card" id="allocator" aria-labelledby="allocator-h">
 <h2 id="allocator-h">How it works</h2>
 <ol>
-<li>A tiny explainable model, trained on 14,993 real PetFinder starter profiles, estimates long-stay risk in your browser. No server, no black-box LLM in the money path.</li>
+<li>A tiny explainable model (29 features), trained on 14,993 real PetFinder starter profiles, estimates long-stay risk in your browser from listing features plus breed/state/colour historical long-stay rates (unknown categories fall back to the overall prior). No server, no black-box LLM in the money path.</li>
 <li>Donors fund a shared matching pool (simulated checkout here).</li>
 <li>A fairness-capped allocator spreads it across shelters: urgent, overlooked pets first; no shelter captures the pool, and no pet receives more than its stated care need.</li>
 </ol>
@@ -91,6 +97,7 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <div><button type="button" id="tryBtn">Estimate risk</button></div>
 </div>
 <p id="tryout" role="status" aria-live="polite"></p>
+<p class="small">Breed, state and colour history also feed the shipped model (target-encoded rates from real listings), but this demo has no breed/state/colour label mapping, so the form scores those three features at the overall prior (log-count 0). Production listings carry the real category IDs.</p>
 <p class="small">Photo coach (from 9,912 Pawpularity profiles): photo metadata alone does not predict popularity (CV RMSE 20.594 vs 20.591 mean baseline) — so we do <b>not</b> sell a fake photo score. We prompt for the basics shelters control: add photos (0-photo pets had a 72.4% long-stay rate vs 47.1% with 3–5 photos), a clear face, no blur, and a fuller description. Image-embedding scoring is the roadmap premium feature. Measured update: MobileNetV2 image embeddings (6,000 first photos) improved adoption-risk ranking by +0.027/+0.026 AUC over tabular-only on the same subset/folds; Pawpularity image scoring still needs the Kaggle-hosted photos.</p>
 </section>
 
@@ -128,8 +135,8 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <div><label for="c_infra">Infrastructure per 1,000 users (RM)</label><input id="c_infra" type="number" value="0" min="0" step="0.5" inputmode="decimal"></div>
 </div>
 </fieldset>
-<div class="tablewrap">
-<table aria-describedby="cost-note">
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable table: estimated monthly economics">
+<table class="cost-table" aria-describedby="cost-note">
 <caption>Estimated monthly economics under the assumptions above</caption>
 <thead><tr><th scope="col">Line</th><th scope="col">Total</th><th scope="col">Per 1,000 users</th></tr></thead>
 <tbody id="costRows"></tbody>
@@ -141,27 +148,28 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <section class="card" id="evidence" aria-labelledby="evidence-h">
 <h2 id="evidence-h">Evidence, honestly</h2>
 
-<h3>Model performance (real starter data, 5-fold CV)</h3>
-<div class="tablewrap">
+<h3>Model performance (real starter data, stratified 5-fold CV)</h3>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable table: model performance">
 <table>
-<caption>Tabular + listing-completeness ridge logistic models, n = 14,993 adoption profiles</caption>
-<thead><tr><th scope="col">Target</th><th scope="col">Base rate</th><th scope="col">AUC</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">Top-decile actual rate (lift)</th><th scope="col">Bottom-decile rate</th></tr></thead>
+<caption>Shipped page model: ridge logistic, 29 features (listing features + target-encoded breed/state/colour history, smoothing m = 20; gender/fee features dropped), n = 14,993 adoption profiles, stratified 5-fold CV</caption>
+<thead><tr><th scope="col">Target</th><th scope="col">Base rate</th><th scope="col">AUC</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">Top-decile actual rate (lift)</th></tr></thead>
 <tbody>
-<tr><th scope="row">Long-stay, 31+ days</th><td>49.7%</td><td>0.6612</td><td>0.6533</td><td>0.2305</td><td>73.3% (1.47×)</td><td>27.0%</td></tr>
-<tr><th scope="row">Slowest, 90+ days / not adopted</th><td>28.0%</td><td>0.7177</td><td>0.5336</td><td>0.1786</td><td>56.0% (2.00×)</td><td>6.3%</td></tr>
+<tr><th scope="row">Long-stay, 31+ days</th><td>49.7%</td><td>0.6804</td><td>0.6421</td><td>0.2254</td><td>78.5% (1.58×)</td></tr>
+<tr><th scope="row">Slowest, 90+ days / not adopted</th><td>28.0%</td><td>0.7452</td><td>0.5144</td><td>0.1702</td><td>63.0% (2.25×)</td></tr>
 </tbody>
 </table>
 </div>
+<p>New-shelter check (rescuer-grouped 5-fold CV, no rescuer in both train and test — the cold-start case for a shelter the model has never seen): AUC <b>0.6759</b> long-stay / <b>0.7385</b> slowest, vs 0.6585 / 0.7123 for the previous page model on the same grouped folds (Δ +0.017 / +0.026; paired cluster-bootstrap 95% CIs over rescuers exclude zero). Grouped log loss 0.6453 / 0.5194, Brier 0.2267 / 0.1720, top-decile rates 78.4% (1.58×) / 62.0% (2.22×). Breed history is the main gain; text hand-features were tested and not shipped (they bought slowest-only ranking at 35 extra features).</p>
 <p>Pawpularity photo metadata alone (12 binary labels + interactions, n = 9,912): CV RMSE <b>20.594</b> vs mean baseline <b>20.591</b> — a negative result. We therefore ship no metadata photo score; image-embedding scoring is the premium roadmap. Image embeddings did improve adoption ranking: tabular+image AUC 0.6801/0.7401 vs tabular 0.6527/0.7140 (n=6,000 same folds, Δ +0.027/+0.026, bootstrap CI excludes zero). Pawpularity image RMSE is not yet measured — its photos are Kaggle-login gated locally.</p>
 
 <h3>Calibration</h3>
-<p>Brier scores above (0.2305 long-stay, 0.1786 slowest) summarise probability accuracy, but a reliability curve is the honest check before quoting a pet's percentage to donors.</p>
-<p>Calibration audit (nested CV): raw probabilities are already well calibrated, ECE(10 bins) 0.010–0.017 across models/targets. Platt scaling gives a small logloss gain (e.g. 0.5863→0.5859 long-stay, 0.4116→0.4114 slowest, enhanced model) and is adopted; isotonic lowered ECE but worsened logloss/Brier/AUC, so it is not used. Full reliability tables: docs/CALIBRATION_FAIRNESS.md.</p>
+<p>Brier scores above (stratified 0.2254 long-stay, 0.1702 slowest) summarise probability accuracy, but a reliability curve is the honest check before quoting a pet's percentage to donors.</p>
+<p>Calibration of the shipped model (rescuer-grouped folds): ECE(10 bins) <b>0.020</b> long-stay / <b>0.013</b> slowest — slightly worse on long-stay than the previous page model (0.015 / 0.012), the honest cost of the breed-history gain. Platt scaling was tested nested on this model and does <b>not</b> fix it (grouped log loss unchanged 0.6453 / 0.5194, ECE 0.020→0.022 long-stay), so no Platt layer is shipped and no calibration gain is claimed; an earlier Platt result (small logloss gain) applied only to the offline enhanced LightGBM, never to this page model. Isotonic likewise lowered ECE but worsened logloss/Brier/AUC in the audit, so it is not used. Full reliability tables: docs/CALIBRATION_FAIRNESS.md and docs/POLISH_MODEL_AB.md.</p>
 
 <h3>Fairness</h3>
 <p>Observed long-stay base rates already differ by group (dogs 53.7% vs cats 45.1%; age ≤2 months 38.9%, 6–24 months ≈62.7%, &gt;60 months 58.2%; serious health issues 73.5% vs healthy 49.5%). Base-rate gaps are why the allocator caps each shelter's share and ranks by need-adjusted risk — but that is a design choice, not yet a measured fairness result.</p>
 <p>Fairness audit: dogs are 54.2% of listings but 76.7% of the top risk decile (selection rate 14.1% vs cats 5.1%); a simulated 80% species floor cuts dog share to 63.4% at only 0.6pp realised-rate cost. Serious-health pets are under-scored (mean prediction 0.630 vs 0.735 base rate, n=34) — mitigated by a health channel/human review, not by tuning on 34 rows. A 2% per-rescuer allocator cap is near-free (coverage 742→771 rescuers, no realised-rate loss). Young kittens get a 10–20% exploration slot against feedback loops.</p>
-<p class="small">Coefficients are associational (e.g. sterilised/vaccinated status is confounded with age and rescue channel). Reasons shown to shelters cite only controllable listing factors plus age/health — never causal advice such as “sterilising slows adoption”.</p>
+<p class="small">Coefficients are associational (e.g. sterilised/vaccinated status is confounded with age and rescue channel; the breed/state/colour target encodings are historical group rates, not a judgement on an individual pet, and unknown categories score at the overall prior). Reasons shown to shelters cite only controllable listing factors plus age/health — never causal advice such as “sterilising slows adoption”.</p>
 
 <h3>Cost</h3>
 <p>One static file, client-side inference, no backend, no API keys: marginal infrastructure cost per extra user is near zero inside free static-hosting tiers, so payment fees dominate — see the estimator above with editable assumptions.</p>
@@ -204,18 +212,31 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 
 <script>
 "use strict";
-const MODEL={"long_stay_31plus": {"cv_metrics": {"auc": 0.6612, "logloss": 0.6533, "brier": 0.2305, "base_rate": 0.4973, "lambda": 0.1, "top_decile_rate": 0.7327, "top_decile_lift": 1.47, "bottom_decile_rate": 0.27}, "bias": -0.0104, "means": {"age_log": 1.785, "is_dog": 0.5424, "fee_log": 0.6793, "photo_amt": 3.8892, "has_video": 0.0383, "desc_len_log": 5.346, "desc_words_log": 3.6884, "vaccinated_yes": 0.3934, "dewormed_yes": 0.5601, "sterilized_yes": 0.2068, "health_minor": 0.0321, "health_major": 0.0023, "quantity_log": 0.8621, "maturity_size": 1.862, "fur_length": 1.4675, "is_male": 0.3692, "mixed_breed": 0.1815, "color_count": 1.9945, "age_sq": 4.2267, "no_photo": 0.0227, "few_photos": 0.3958, "no_desc": 0.0399, "free_pet": 0.8446, "adult": 0.2501, "senior": 0.0394, "has_name": 0.9137}, "sds": {"age_log": 1.0201, "is_dog": 0.4982, "fee_log": 1.654, "photo_amt": 3.4877, "has_video": 0.1919, "desc_len_log": 1.0822, "desc_words_log": 1.045, "vaccinated_yes": 0.4885, "dewormed_yes": 0.4964, "sterilized_yes": 0.405, "health_minor": 0.1762, "health_major": 0.0476, "quantity_log": 0.3558, "maturity_size": 0.5479, "fur_length": 0.599, "is_male": 0.4826, "mixed_breed": 0.3854, "color_count": 0.7687, "age_sq": 4.7681, "no_photo": 0.1491, "few_photos": 0.489, "no_desc": 0.1957, "free_pet": 0.3623, "adult": 0.433, "senior": 0.1946, "has_name": 0.2808}, "weights_standardized": {"age_log": 1.2773, "is_dog": 0.1723, "fee_log": -0.1282, "photo_amt": 0.1065, "has_video": -0.0054, "desc_len_log": -0.0179, "desc_words_log": -0.0931, "vaccinated_yes": 0.0585, "dewormed_yes": -0.0494, "sterilized_yes": 0.1846, "health_minor": 0.0557, "health_major": 0.0493, "quantity_log": 0.1785, "maturity_size": 0.0316, "fur_length": -0.1811, "is_male": -0.1268, "mixed_breed": -0.1008, "color_count": 0.0019, "age_sq": -0.9189, "no_photo": 0.1469, "few_photos": 0.0722, "no_desc": -0.0537, "free_pet": -0.1443, "adult": -0.0726, "senior": -0.0122, "has_name": -0.03}}, "slowest_90plus": {"cv_metrics": {"auc": 0.7177, "logloss": 0.5336, "brier": 0.1786, "base_rate": 0.2799, "lambda": 1, "top_decile_rate": 0.56, "top_decile_lift": 2.0, "bottom_decile_rate": 0.0627}, "bias": -1.0874, "means": {"age_log": 1.785, "is_dog": 0.5424, "fee_log": 0.6793, "photo_amt": 3.8892, "has_video": 0.0383, "desc_len_log": 5.346, "desc_words_log": 3.6884, "vaccinated_yes": 0.3934, "dewormed_yes": 0.5601, "sterilized_yes": 0.2068, "health_minor": 0.0321, "health_major": 0.0023, "quantity_log": 0.8621, "maturity_size": 1.862, "fur_length": 1.4675, "is_male": 0.3692, "mixed_breed": 0.1815, "color_count": 1.9945, "age_sq": 4.2267, "no_photo": 0.0227, "few_photos": 0.3958, "no_desc": 0.0399, "free_pet": 0.8446, "adult": 0.2501, "senior": 0.0394, "has_name": 0.9137}, "sds": {"age_log": 1.0201, "is_dog": 0.4982, "fee_log": 1.654, "photo_amt": 3.4877, "has_video": 0.1919, "desc_len_log": 1.0822, "desc_words_log": 1.045, "vaccinated_yes": 0.4885, "dewormed_yes": 0.4964, "sterilized_yes": 0.405, "health_minor": 0.1762, "health_major": 0.0476, "quantity_log": 0.3558, "maturity_size": 0.5479, "fur_length": 0.599, "is_male": 0.4826, "mixed_breed": 0.3854, "color_count": 0.7687, "age_sq": 4.7681, "no_photo": 0.1491, "few_photos": 0.489, "no_desc": 0.1957, "free_pet": 0.3623, "adult": 0.433, "senior": 0.1946, "has_name": 0.2808}, "weights_standardized": {"age_log": 1.9095, "is_dog": 0.1067, "fee_log": -0.1092, "photo_amt": -0.1337, "has_video": -0.0138, "desc_len_log": -0.5224, "desc_words_log": 0.317, "vaccinated_yes": 0.0339, "dewormed_yes": -0.1207, "sterilized_yes": 0.1913, "health_minor": 0.0592, "health_major": 0.0258, "quantity_log": 0.3067, "maturity_size": 0.0077, "fur_length": -0.1762, "is_male": -0.0884, "mixed_breed": -0.2177, "color_count": -0.0071, "age_sq": -1.3291, "no_photo": 0.1843, "few_photos": 0.0475, "no_desc": -0.1746, "free_pet": -0.1714, "adult": -0.0986, "senior": -0.0562, "has_name": -0.0655}}};
+const MODEL={"long_stay_31plus":{"cv_metrics":{"stratified":{"auc":0.6804,"logloss":0.6421,"brier":0.2254,"top_decile_rate":0.7847,"top_decile_lift":1.578,"base_rate":0.4973,"ece10":0.0193,"mce10":0.053,"n_features":29},"rescuer_grouped":{"auc":0.6759,"logloss":0.6453,"brier":0.2267,"top_decile_rate":0.784,"top_decile_lift":1.577,"base_rate":0.4973,"ece10":0.0204,"mce10":0.0485,"n_features":29},"base_rate":0.4973,"lambda":1.0,"n_features":29,"arm":"compact_breed_note"},"bias":-0.0087,"means":{"age_log":1.785,"is_dog":0.5424,"photo_amt":3.8892,"has_video":0.0383,"desc_len_log":5.346,"desc_words_log":3.6884,"vaccinated_yes":0.3934,"dewormed_yes":0.5601,"sterilized_yes":0.2068,"health_minor":0.0321,"health_major":0.0023,"quantity_log":0.8621,"maturity_size":1.862,"fur_length":1.4675,"mixed_breed":0.1815,"color_count":1.9945,"age_sq":4.2267,"no_photo":0.0227,"few_photos":0.3958,"no_desc":0.0399,"adult":0.2501,"senior":0.0394,"has_name":0.9137,"te_breed1":0.5012,"te_breed1_logcount":7.0251,"te_state":0.4962,"te_state_logcount":8.1391,"te_color1":0.4975,"te_color1_logcount":7.9434},"sds":{"age_log":1.0201,"is_dog":0.4982,"photo_amt":3.4877,"has_video":0.1919,"desc_len_log":1.0822,"desc_words_log":1.045,"vaccinated_yes":0.4885,"dewormed_yes":0.4964,"sterilized_yes":0.405,"health_minor":0.1762,"health_major":0.0476,"quantity_log":0.3558,"maturity_size":0.5479,"fur_length":0.599,"mixed_breed":0.3854,"color_count":0.7687,"age_sq":4.7681,"no_photo":0.1491,"few_photos":0.489,"no_desc":0.1957,"adult":0.433,"senior":0.1946,"has_name":0.2808,"te_breed1":0.0726,"te_breed1_logcount":1.9356,"te_state":0.0383,"te_state_logcount":1.1553,"te_color1":0.0298,"te_color1_logcount":0.9318},"weights_standardized":{"age_log":1.263,"is_dog":-0.0967,"photo_amt":0.1058,"has_video":-0.0074,"desc_len_log":-0.0162,"desc_words_log":-0.0952,"vaccinated_yes":0.0701,"dewormed_yes":-0.0453,"sterilized_yes":0.1631,"health_minor":0.0566,"health_major":0.0472,"quantity_log":0.1981,"maturity_size":-0.0076,"fur_length":-0.0778,"mixed_breed":0.0256,"color_count":-0.0302,"age_sq":-0.7342,"no_photo":0.1657,"few_photos":0.0695,"no_desc":-0.0568,"adult":-0.0918,"senior":-0.021,"has_name":-0.0323,"te_breed1":0.3673,"te_breed1_logcount":0.1237,"te_state":0.0812,"te_state_logcount":-0.0586,"te_color1":0.0659,"te_color1_logcount":0.0471},"te_tables":{"te_breed1":{"prior":0.4973,"smoothing_m":20.0,"entries":{"0":[0.5578,5],"1":[0.543,2],"10":[0.5629,3],"100":[0.4561,4],"102":[0.4979,6],"103":[0.4063,98],"105":[0.4977,4],"108":[0.4521,2],"109":[0.374,151],"11":[0.543,2],"111":[0.4595,6],"114":[0.5194,3],"117":[0.5144,11],"119":[0.4727,37],"122":[0.5194,3],"123":[0.5212,1],"125":[0.4736,1],"128":[0.547,64],"129":[0.4977,4],"130":[0.5212,1],"132":[0.543,2],"139":[0.4736,1],"141":[0.4664,205],"143":[0.5212,1],"145":[0.4521,2],"146":[0.5212,1],"147":[0.4089,19],"148":[0.4521,2],"15":[0.5499,9],"150":[0.5394,4],"152":[0.4706,67],"154":[0.5212,1],"155":[0.4324,3],"16":[0.5212,1],"165":[0.5212,1],"167":[0.4521,2],"169":[0.3407,18],"17":[0.5748,6],"173":[0.4871,23],"176":[0.5212,1],"178":[0.3797,22],"179":[0.342,167],"18":[0.5364,6],"182":[0.4133,21],"185":[0.5178,5],"187":[0.4977,4],"188":[0.4975,2],"189":[0.4069,88],"19":[0.5154,9],"190":[0.3978,5],"192":[0.5212,1],"195":[0.4376,69],"197":[0.4521,2],"199":[0.543,2],"20":[0.4813,90],"200":[0.5127,15],"201":[0.5212,1],"202":[0.4979,6],"203":[0.4759,3],"204":[0.5194,3],"205":[0.3426,190],"206":[0.3544,25],"207":[0.4533,24],"21":[0.5212,1],"212":[0.5212,1],"213":[0.55,89],"214":[0.5212,1],"215":[0.4975,2],"217":[0.5212,1],"218":[0.5217,162],"224":[0.4759,3],"227":[0.5629,3],"228":[0.4736,1],"23":[0.4736,1],"231":[0.5165,7],"232":[0.543,2],"233":[0.4975,2],"234":[0.4975,2],"237":[0.4975,2],"239":[0.5921,12],"24":[0.4521,2],"240":[0.3978,5],"241":[0.5197,28],"242":[0.5121,17],"243":[0.5346,94],"244":[0.4778,5],"245":[0.4975,2],"246":[0.4977,4],"247":[0.373,71],"248":[0.4975,2],"249":[0.5371,19],"25":[0.5194,3],"250":[0.5572,14],"251":[0.3879,34],"252":[0.4639,23],"253":[0.5578,5],"254":[0.5516,105],"256":[0.4975,2],"257":[0.5212,1],"26":[0.4336,26],"260":[0.4975,2],"262":[0.5194,3],"263":[0.5194,3],"264":[0.3701,296],"265":[0.4295,1258],"266":[0.4759,3634],"267":[0.4759,3],"268":[0.4979,6],"269":[0.4521,2],"270":[0.4975,2],"271":[0.4324,3],"272":[0.5364,6],"273":[0.4795,7],"274":[0.4378,5],"276":[0.4064,34],"277":[0.4981,8],"279":[0.5629,3],"280":[0.4378,5],"281":[0.4521,2],"282":[0.4039,17],"283":[0.5586,73],"284":[0.5536,7],"285":[0.34,221],"286":[0.5212,1],"287":[0.4736,1],"288":[0.3318,16],"289":[0.3467,26],"290":[0.4736,1],"292":[0.3554,264],"293":[0.4759,3],"294":[0.5811,4],"295":[0.5741,13],"296":[0.5578,5],"297":[0.4378,5],"298":[0.4736,1],"299":[0.4557,342],"3":[0.5212,1],"300":[0.4621,21],"301":[0.4378,5],"302":[0.4736,1],"303":[0.4024,42],"304":[0.4795,7],"305":[0.5695,8],"306":[0.4993,56],"307":[0.5754,5927],"31":[0.4624,8],"32":[0.4324,3],"39":[0.5206,26],"42":[0.4778,5],"44":[0.4982,10],"49":[0.5263,16],"5":[0.4975,2],"50":[0.4983,12],"56":[0.5212,1],"58":[0.4975,2],"60":[0.4376,37],"61":[0.4736,1],"64":[0.5212,1],"65":[0.4324,3],"69":[0.3926,41],"7":[0.5212,1],"70":[0.3733,12],"71":[0.543,2],"72":[0.427,15],"75":[0.3947,28],"76":[0.4906,39],"78":[0.5359,62],"81":[0.4736,1],"82":[0.4778,5],"83":[0.4119,9],"85":[0.4736,1],"88":[0.543,2],"93":[0.5212,1],"97":[0.5629,3],"98":[0.4975,2],"99":[0.4736,1]}},"te_state":{"prior":0.4973,"smoothing_m":20.0,"entries":{"41324":[0.6493,137],"41325":[0.5304,110],"41326":[0.477,8714],"41327":[0.5874,843],"41330":[0.609,420],"41332":[0.5859,253],"41335":[0.4662,85],"41336":[0.4648,507],"41342":[0.6347,13],"41345":[0.5225,22],"41361":[0.5423,26],"41367":[0.4842,15],"41401":[0.5001,3845],"41415":[0.5194,3]}},"te_color1":{"prior":0.4973,"smoothing_m":20.0,"entries":{"1":[0.5009,7427],"2":[0.5294,3750],"3":[0.4467,947],"4":[0.529,634],"5":[0.4446,884],"6":[0.4459,684],"7":[0.4453,667]}}}},"slowest_90plus":{"cv_metrics":{"stratified":{"auc":0.7452,"logloss":0.5144,"brier":0.1702,"top_decile_rate":0.63,"top_decile_lift":2.251,"base_rate":0.2799,"ece10":0.0129,"mce10":0.029,"n_features":29},"rescuer_grouped":{"auc":0.7385,"logloss":0.5194,"brier":0.172,"top_decile_rate":0.62,"top_decile_lift":2.215,"base_rate":0.2799,"ece10":0.013,"mce10":0.04,"n_features":29},"base_rate":0.2799,"lambda":1.0,"n_features":29,"arm":"compact_breed_note"},"bias":-1.1294,"means":{"age_log":1.785,"is_dog":0.5424,"photo_amt":3.8892,"has_video":0.0383,"desc_len_log":5.346,"desc_words_log":3.6884,"vaccinated_yes":0.3934,"dewormed_yes":0.5601,"sterilized_yes":0.2068,"health_minor":0.0321,"health_major":0.0023,"quantity_log":0.8621,"maturity_size":1.862,"fur_length":1.4675,"mixed_breed":0.1815,"color_count":1.9945,"age_sq":4.2267,"no_photo":0.0227,"few_photos":0.3958,"no_desc":0.0399,"adult":0.2501,"senior":0.0394,"has_name":0.9137,"te_breed1":0.2839,"te_breed1_logcount":7.0249,"te_state":0.2786,"te_state_logcount":8.1393,"te_color1":0.2801,"te_color1_logcount":7.9434},"sds":{"age_log":1.0201,"is_dog":0.4982,"photo_amt":3.4877,"has_video":0.1919,"desc_len_log":1.0822,"desc_words_log":1.045,"vaccinated_yes":0.4885,"dewormed_yes":0.4964,"sterilized_yes":0.405,"health_minor":0.1762,"health_major":0.0476,"quantity_log":0.3558,"maturity_size":0.5479,"fur_length":0.599,"mixed_breed":0.3854,"color_count":0.7687,"age_sq":4.7681,"no_photo":0.1491,"few_photos":0.489,"no_desc":0.1957,"adult":0.433,"senior":0.1946,"has_name":0.2808,"te_breed1":0.0602,"te_breed1_logcount":1.9362,"te_state":0.0471,"te_state_logcount":1.1548,"te_color1":0.0198,"te_color1_logcount":0.9318},"weights_standardized":{"age_log":1.9377,"is_dog":-0.1269,"photo_amt":-0.1404,"has_video":-0.0193,"desc_len_log":-0.52,"desc_words_log":0.3148,"vaccinated_yes":0.0491,"dewormed_yes":-0.1078,"sterilized_yes":0.1619,"health_minor":0.0621,"health_major":0.0217,"quantity_log":0.3112,"maturity_size":-0.0385,"fur_length":-0.0602,"mixed_breed":-0.0455,"color_count":-0.0441,"age_sq":-1.1291,"no_photo":0.2146,"few_photos":0.043,"no_desc":-0.1751,"adult":-0.1326,"senior":-0.0552,"has_name":-0.0631,"te_breed1":0.4476,"te_breed1_logcount":0.1629,"te_state":0.1736,"te_state_logcount":-0.0272,"te_color1":0.0143,"te_color1_logcount":0.0912},"te_tables":{"te_breed1":{"prior":0.2799,"smoothing_m":20.0,"entries":{"0":[0.3039,5],"1":[0.3454,2],"10":[0.2434,3],"100":[0.2333,4],"102":[0.2923,6],"103":[0.183,98],"105":[0.2749,4],"108":[0.2545,2],"109":[0.1555,151],"11":[0.3454,2],"111":[0.2538,6],"114":[0.3304,3],"117":[0.3096,11],"119":[0.221,37],"122":[0.2869,3],"123":[0.3142,1],"125":[0.2666,1],"128":[0.2214,64],"129":[0.2749,4],"130":[0.2666,1],"132":[0.3454,2],"139":[0.2666,1],"141":[0.176,205],"143":[0.2666,1],"145":[0.2545,2],"146":[0.2666,1],"147":[0.1948,19],"148":[0.2545,2],"15":[0.2965,9],"150":[0.3583,4],"152":[0.1908,67],"154":[0.3142,1],"155":[0.2434,3],"16":[0.3142,1],"165":[0.2666,1],"167":[0.2545,2],"169":[0.1736,18],"17":[0.2923,6],"173":[0.3162,23],"176":[0.3142,1],"178":[0.2047,22],"179":[0.1636,167],"18":[0.2923,6],"182":[0.2097,21],"185":[0.2239,5],"187":[0.2749,4],"188":[0.2545,2],"189":[0.163,88],"19":[0.1931,9],"190":[0.2239,5],"192":[0.2666,1],"195":[0.209,69],"197":[0.2545,2],"199":[0.2545,2],"20":[0.1782,90],"200":[0.2742,15],"201":[0.3142,1],"202":[0.2923,6],"203":[0.2434,3],"204":[0.2434,3],"205":[0.1552,190],"206":[0.2133,25],"207":[0.1727,24],"21":[0.2666,1],"212":[0.3142,1],"213":[0.2532,89],"214":[0.3142,1],"215":[0.2545,2],"217":[0.3142,1],"218":[0.2121,162],"224":[0.2434,3],"227":[0.3304,3],"228":[0.2666,1],"23":[0.2666,1],"231":[0.2444,7],"232":[0.2545,2],"233":[0.2545,2],"234":[0.2545,2],"237":[0.2999,2],"239":[0.175,12],"24":[0.2545,2],"240":[0.2239,5],"241":[0.2833,28],"242":[0.2594,17],"243":[0.3737,94],"244":[0.2639,5],"245":[0.2999,2],"246":[0.3166,4],"247":[0.2264,71],"248":[0.2999,2],"249":[0.3487,19],"25":[0.3304,3],"250":[0.3705,14],"251":[0.2148,34],"252":[0.2232,23],"253":[0.3039,5],"254":[0.3568,105],"256":[0.2999,2],"257":[0.3142,1],"26":[0.2087,26],"260":[0.2999,2],"262":[0.2869,3],"263":[0.2869,3],"264":[0.1823,296],"265":[0.2485,1258],"266":[0.2686,3634],"267":[0.2869,3],"268":[0.2923,6],"269":[0.2545,2],"270":[0.2999,2],"271":[0.2434,3],"272":[0.3307,6],"273":[0.3185,7],"274":[0.2639,5],"276":[0.1963,34],"277":[0.2714,8],"279":[0.3739,3],"280":[0.2239,5],"281":[0.2545,2],"282":[0.2594,17],"283":[0.415,73],"284":[0.2444,7],"285":[0.1643,221],"286":[0.3142,1],"287":[0.2666,1],"288":[0.2111,16],"289":[0.1869,26],"290":[0.2666,1],"292":[0.1852,264],"293":[0.2869,3],"294":[0.3999,4],"295":[0.3818,13],"296":[0.3839,5],"297":[0.2639,5],"298":[0.2666,1],"299":[0.2668,342],"3":[0.3142,1],"300":[0.2829,21],"301":[0.2239,5],"302":[0.2666,1],"303":[0.2677,42],"304":[0.3185,7],"305":[0.3071,8],"306":[0.3105,56],"307":[0.3425,5927],"31":[0.2357,8],"32":[0.2434,3],"39":[0.2087,26],"42":[0.2639,5],"44":[0.32,10],"49":[0.2666,16],"5":[0.2999,2],"50":[0.2375,12],"56":[0.2666,1],"58":[0.2999,2],"60":[0.1859,37],"61":[0.2666,1],"64":[0.2666,1],"65":[0.2434,3],"69":[0.1574,41],"7":[0.3142,1],"70":[0.2062,12],"71":[0.2545,2],"72":[0.2457,15],"75":[0.2208,28],"76":[0.3491,39],"78":[0.1658,62],"81":[0.2666,1],"82":[0.2239,5],"83":[0.2275,9],"85":[0.2666,1],"88":[0.2545,2],"93":[0.3142,1],"97":[0.3304,3],"98":[0.2545,2],"99":[0.2666,1]}},"te_state":{"prior":0.2799,"smoothing_m":20.0,"entries":{"41324":[0.5452,137],"41325":[0.32,110],"41326":[0.247,8714],"41327":[0.3541,843],"41330":[0.3332,420],"41332":[0.4161,253],"41335":[0.2724,85],"41336":[0.2611,507],"41342":[0.4424,13],"41345":[0.3238,22],"41361":[0.3174,26],"41367":[0.3314,15],"41401":[0.3099,3845],"41415":[0.2869,3]}},"te_color1":{"prior":0.2799,"smoothing_m":20.0,"entries":{"1":[0.281,7427],"2":[0.3018,3750],"3":[0.2519,947],"4":[0.3006,634],"5":[0.2352,884],"6":[0.2509,684],"7":[0.2571,667]}}}}};
 /*PURE-START*/
 function clampNum(v,lo,hi){v=Number(v);if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))}
-function features(p){const age=Math.min(p.age,240),words=p.words||0;
- return {age_log:Math.log1p(age),is_dog:p.type==1?1:0,fee_log:Math.log1p(Math.min(p.fee||0,2000)),
+/* Target-encoded breed/state/colour history (smoothed rate, m=20, from the
+   shipped model's te_tables). Unknown or missing category ID -> overall
+   prior with log-count 0, exactly as in training (logcount = log1p(count)).
+   Production listings carry Breed1/State/Color1 IDs; the demo form and demo
+   pets have no label mapping, so they score at the prior (labelled in UI). */
+function teLookup(table,id){if(!table)return[0,0];
+ const e=(id==null||id==="")?undefined:table.entries[String(id)];
+ return e?[e[0],Math.log1p(e[1])]:[table.prior,0]}
+function features(p,m){const age=Math.min(p.age,240),words=p.words||0;
+ const te=(m&&m.te_tables)||{};
+ const tb=teLookup(te.te_breed1,p.breed1),ts=teLookup(te.te_state,p.state),
+       tc=teLookup(te.te_color1,p.color1);
+ return {age_log:Math.log1p(age),is_dog:p.type==1?1:0,
  photo_amt:Math.min(p.photo,30),has_video:p.video?1:0,desc_len_log:Math.log1p(words*6),desc_words_log:Math.log1p(words),
  vaccinated_yes:p.vacc?1:0,dewormed_yes:p.dew?1:0,sterilized_yes:p.ster?1:0,
  health_minor:p.health==2?1:0,health_major:p.health==3?1:0,quantity_log:Math.log1p(p.qty||1),
- maturity_size:p.size||2,fur_length:p.fur||1,is_male:p.male?1:0,mixed_breed:p.mixed?1:0,
+ maturity_size:p.size||2,fur_length:p.fur||1,mixed_breed:p.mixed?1:0,
  color_count:p.colors||1,age_sq:Math.log1p(age)**2,no_photo:p.photo==0?1:0,few_photos:p.photo<=2?1:0,
- no_desc:words<4?1:0,free_pet:(p.fee||0)==0?1:0,adult:age>=12?1:0,senior:age>=60?1:0,has_name:1}}
-function riskWith(model,p,key){const m=model[key],f=features(p);let z=m.bias;
+ no_desc:words<4?1:0,adult:age>=12?1:0,senior:age>=60?1:0,has_name:1,
+ te_breed1:tb[0],te_breed1_logcount:tb[1],te_state:ts[0],te_state_logcount:ts[1],
+ te_color1:tc[0],te_color1_logcount:tc[1]}}
+function riskWith(model,p,key){const m=model[key],f=features(p,m);let z=m.bias;
  for(const k in m.weights_standardized)z+=m.weights_standardized[k]*(f[k]-m.means[k])/m.sds[k];
  return 1/(1+Math.exp(-z))}
 /* Fairness-capped allocator: highest score first; per-shelter cap and per-pet
@@ -253,13 +274,16 @@ function shareTextFor(p,risk90,risk31){
 function fmtRM(x){return "RM"+Number(x).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2})}
 /*PURE-END*/
 
+/* Demo pets carry no breed1/state/color1 IDs (no label mapping in this demo),
+   so their breed/state/colour features score at the overall prior with
+   log-count 0; production listings supply the real IDs. */
 const pets=[
-{name:"Milo",type:2,shelter:"Shelter A",age:96,photo:1,words:12,vacc:1,dew:1,ster:1,health:2,fee:0,need:420,emoji:"🐱",male:1},
-{name:"Bella",type:1,shelter:"Shelter A",age:8,photo:6,words:80,vacc:1,dew:1,ster:0,health:1,fee:100,need:180,emoji:"🐶"},
-{name:"Kopi",type:2,shelter:"Shelter B",age:60,photo:2,words:25,vacc:0,dew:0,ster:1,health:1,fee:0,need:260,emoji:"🐱",male:1},
-{name:"Raja",type:1,shelter:"Shelter C",age:120,photo:1,words:18,vacc:1,dew:1,ster:1,health:3,fee:0,need:520,emoji:"🐶",male:1,size:3},
-{name:"Luna",type:2,shelter:"Shelter B",age:14,photo:5,words:60,vacc:1,dew:1,ster:1,health:1,fee:50,need:150,emoji:"🐱"},
-{name:"Ah Boy",type:1,shelter:"Shelter C",age:48,photo:2,words:30,vacc:0,dew:0,ster:0,health:1,fee:0,need:300,emoji:"🐶",male:1}];
+{name:"Milo",type:2,shelter:"Shelter A",age:96,photo:1,words:12,vacc:1,dew:1,ster:1,health:2,need:420,emoji:"🐱"},
+{name:"Bella",type:1,shelter:"Shelter A",age:8,photo:6,words:80,vacc:1,dew:1,ster:0,health:1,need:180,emoji:"🐶"},
+{name:"Kopi",type:2,shelter:"Shelter B",age:60,photo:2,words:25,vacc:0,dew:0,ster:1,health:1,need:260,emoji:"🐱"},
+{name:"Raja",type:1,shelter:"Shelter C",age:120,photo:1,words:18,vacc:1,dew:1,ster:1,health:3,need:520,emoji:"🐶",size:3},
+{name:"Luna",type:2,shelter:"Shelter B",age:14,photo:5,words:60,vacc:1,dew:1,ster:1,health:1,need:150,emoji:"🐱"},
+{name:"Ah Boy",type:1,shelter:"Shelter C",age:48,photo:2,words:30,vacc:0,dew:0,ster:0,health:1,need:300,emoji:"🐶"}];
 function risk(p,key){return riskWith(MODEL,p,key)}
 function $(id){return document.getElementById(id)}
 
@@ -271,7 +295,9 @@ function render(alloc){
   "<p>"+(p.type==1?"Dog":"Cat")+" · "+p.shelter+" · "+p.age+" months</p>"+
   "<p><b>90+ day risk "+pct+"%</b> · 31+ day risk "+Math.round(l*100)+"%</p>"+
   '<div class="bar" role="progressbar" aria-label="90+ day long-stay risk for '+p.name+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
-  '<p class="small">'+reasonsFor(p)+"</p><p>Care need RM"+p.need+"</p>"+
+  '<p class="small">'+reasonsFor(p)+
+  (p.breed1==null&&p.state==null&&p.color1==null?" · breed/state/colour at prior (demo, no label IDs)":"")+
+  "</p><p>Care need RM"+p.need+"</p>"+
   '<p class="ok">'+(alloc[i]?"Matched RM"+alloc[i].toFixed(0):"")+"</p>"+
   '<div class="btnrow"><button type="button" data-sponsor="'+i+'">Sponsor (simulated)</button>'+
   '<button type="button" class="secondary" data-share="'+i+'">Share card</button></div></article>';
@@ -298,10 +324,10 @@ function sponsor(i){alert("Simulated sponsorship for "+pets[i].name+". No real c
 function tryPet(){
  const p={type:+$("f_type").value,age:clampNum($("f_age").value,0,300),
   photo:clampNum($("f_photo").value,0,30),words:clampNum($("f_words").value,0,2000),
-  health:+$("f_health").value,vacc:1,dew:1,ster:1,fee:0};
+  health:+$("f_health").value,vacc:1,dew:1,ster:1};
  $("tryout").textContent="90+ day risk "+Math.round(risk(p,"slowest_90plus")*100)+
   "% · 31+ day risk "+Math.round(risk(p,"long_stay_31plus")*100)+
-  "%. Biggest controllable levers: more clear photos, fuller description, complete health/vaccination info.";
+  "% (breed/state/colour at prior in this demo). Biggest controllable levers: more clear photos, fuller description, complete health/vaccination info.";
 }
 
 /* --- Shareable spotlight card --- */
