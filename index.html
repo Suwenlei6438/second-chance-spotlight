@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Second Chance Spotlight: an explainable long-stay-risk model and fairness-capped donor matching pool for overlooked shelter pets. Static demo, simulated payments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
 <title>Second Chance Spotlight — AI Fur Good</title>
 <style>
-:root{--ink:#2b2118;--muted:#55483c;--bg:#fff8f0;--card:#fff;--brand:#a63d00;--brand-dark:#7c2d00;--accent:#e86a33;--soft:#ffe3d3;--line:#e5d5c5;--ok:#0f6b2f;--focus:#0b4fd6}
+:root{--ink:#2b2118;--muted:#55483c;--bg:#fff8f0;--card:#fff;--brand:#a63d00;--brand-dark:#7c2d00;--accent:#c44e1d;--soft:#ffe3d3;--line:#e5d5c5;--ok:#0f6b2f;--focus:#0b4fd6}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -68,7 +69,7 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <a href="#allocator">Matching pool</a><a href="#try">Try the model</a><a href="#spotlight">Spotlight pets</a><a href="#share">Share a card</a><a href="#cost">Cost per 1,000 users</a><a href="#evidence">Evidence</a><a href="#journeys">Shelter &amp; donor journeys</a>
 </nav>
 </div></header>
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="card" id="allocator" aria-labelledby="allocator-h">
 <h2 id="allocator-h">How it works</h2>
@@ -167,8 +168,8 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <p>Calibration of the shipped model (rescuer-grouped folds): ECE(10 bins) <b>0.020</b> long-stay / <b>0.013</b> slowest — slightly worse on long-stay than the previous page model (0.015 / 0.012), the honest cost of the breed-history gain. Platt scaling was tested nested on this model and does <b>not</b> fix it (grouped log loss unchanged 0.6453 / 0.5194, ECE 0.020→0.022 long-stay), so no Platt layer is shipped and no calibration gain is claimed; an earlier Platt result (small logloss gain) applied only to the offline enhanced LightGBM, never to this page model. Isotonic likewise lowered ECE but worsened logloss/Brier/AUC in the audit, so it is not used. Full reliability tables: docs/CALIBRATION_FAIRNESS.md and docs/POLISH_MODEL_AB.md.</p>
 
 <h3>Fairness</h3>
-<p>Observed long-stay base rates already differ by group (dogs 53.7% vs cats 45.1%; age ≤2 months 38.9%, 6–24 months ≈62.7%, &gt;60 months 58.2%; serious health issues 73.5% vs healthy 49.5%). Base-rate gaps are why the allocator caps each shelter's share and ranks by need-adjusted risk — but that is a design choice, not yet a measured fairness result.</p>
-<p>Fairness audit: dogs are 54.2% of listings but 76.7% of the top risk decile (selection rate 14.1% vs cats 5.1%); a simulated 80% species floor cuts dog share to 63.4% at only 0.6pp realised-rate cost. Serious-health pets are under-scored (mean prediction 0.630 vs 0.735 base rate, n=34) — mitigated by a health channel/human review, not by tuning on 34 rows. A 2% per-rescuer allocator cap is near-free (coverage 742→771 rescuers, no realised-rate loss). Young kittens get a 10–20% exploration slot against feedback loops.</p>
+<p>Observed long-stay base rates already differ by group (dogs 53.7% vs cats 45.1%; age ≤2 months 38.9%, 6–24 months 62.4%, &gt;60 months 58.2%; serious health issues 73.5% vs healthy 49.5%). Base-rate gaps are why the allocator caps each shelter's share and ranks by need-adjusted risk — but that is a design choice, not yet a measured fairness result.</p>
+<p>Fairness audit (previous page model; re-audit on the shipped 29-feature model pending): dogs are 54.2% of listings but 76.7% of the top risk decile (selection rate 14.1% vs cats 5.1%); a simulated 80% species floor cuts dog share to 63.4% at only 0.6pp realised-rate cost. Serious-health pets are under-scored (mean prediction 0.630 vs 0.735 base rate, n=34) — mitigated by a health channel/human review, not by tuning on 34 rows. A 2% per-rescuer allocator cap is near-free (coverage 742→771 rescuers, no realised-rate loss). Young kittens get a 10–20% exploration slot against feedback loops.</p>
 <p class="small">Coefficients are associational (e.g. sterilised/vaccinated status is confounded with age and rescue channel; the breed/state/colour target encodings are historical group rates, not a judgement on an individual pet, and unknown categories score at the overall prior). Reasons shown to shelters cite only controllable listing factors plus age/health — never causal advice such as “sterilising slows adoption”.</p>
 
 <h3>Cost</h3>
