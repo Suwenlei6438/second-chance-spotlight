@@ -10,11 +10,17 @@ Built for the Kaggle PetFinder.my "AI Fur Good" hackathon.
 Live demo: https://suwenlei6438.github.io/second-chance-spotlight/
 
 - `index.html` — the whole app (model coefficients inlined, no backend,
-  no API keys, zero external requests).
+  no API keys; the only external request is the ONNX Runtime library from a
+  public CDN, lazy-loaded only when a photo is attached — the photo itself
+  never leaves the device).
 - `notebook/` — training, calibration/fairness audit, image-embedding code.
 - `docs/` — writeup, video script, data provenance, audits.
 
-Measured on 14,993 real starter profiles: 90+ day risk AUC 0.7177,
-top-decile lift 2.00x. Pawpularity photo-metadata negative result
-reported honestly (RMSE 20.594 vs 20.591 baseline). MobileNetV2 image
-embeddings add +0.027/+0.026 AUC on a 6,000-photo subset.
+Measured on 14,993 real starter profiles (29 features incl. target-encoded
+breed/state/colour history), stratified 5-fold CV, same folds:
+tabular-only AUC 0.6804 (31+ days) / 0.7452 (90+ days), top-decile lift
+1.58x / 2.25x; fused with a 32-PC MobileNetV2 first-photo embedding
+(14,652 with photos) AUC 0.6999 / 0.7668, top-decile 80.1% / 67.0%,
+ECE 0.012 / 0.009. Rescuer-grouped (new-shelter) tabular AUC
+0.6759 / 0.7385, grouped ECE 0.020 / 0.013. Pawpularity photo-metadata
+negative result reported honestly (RMSE 20.594 vs 20.591 baseline).

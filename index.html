@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Second Chance Spotlight: an explainable long-stay-risk model and fairness-capped donor matching pool for overlooked shelter pets. Static demo, simulated payments.">
+<meta name="theme-color" content="#3b2416">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Second Chance Spotlight — fund the pets nobody sees">
+<meta property="og:description" content="Explainable long-stay-risk model (AUC 0.6999/0.7668 with first-photo image embedding, scored on-device) plus a fairness-capped donor matching pool for overlooked shelter pets.">
+<meta property="og:url" content="https://suwenlei6438.github.io/second-chance-spotlight/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
 <title>Second Chance Spotlight — AI Fur Good</title>
 <style>
@@ -22,6 +28,11 @@ header p{margin:0 0 14px;max-width:46rem}
 nav{display:flex;flex-wrap:wrap;gap:8px}
 nav a{color:#fff;background:#5a3822;border:1px solid #8a5a38;border-radius:99px;padding:8px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:#6e452a}
+.proof{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.proof li{background:#fff;color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.92em}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0 10px}
 main{padding:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
@@ -64,19 +75,22 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap">
 <h1>🐾 Second Chance Spotlight</h1>
+<ul class="proof"><li>49.7% of pets wait 31+ days</li><li>Fused AUC 0.6999 / 0.7668</li><li>Fairness-capped pool</li><li>Photo scored on-device, never uploaded</li><li>Simulated payments</li></ul>
 <p>Find the pets most likely to be overlooked — then fairly match sponsor money to their care. A tiny explainable model runs entirely in your browser; payments in this demo are simulated.</p>
 <nav aria-label="Page sections">
-<a href="#allocator">Matching pool</a><a href="#try">Try the model</a><a href="#spotlight">Spotlight pets</a><a href="#share">Share a card</a><a href="#cost">Cost per 1,000 users</a><a href="#evidence">Evidence</a><a href="#journeys">Shelter &amp; donor journeys</a>
+<a href="#allocator">Matching pool</a><a href="#try">Try the model</a><a href="#spotlight">Spotlight pets</a><a href="#share">Share a card</a><a href="#cost">Cost per 1,000 users</a><a href="#evidence">Evidence</a><a href="#journeys">Shelter &amp; donor journeys</a> <a href="#faq">FAQ</a>
 </nav>
 </div></header>
 <main id="main" tabindex="-1">
+<noscript><p class="update">This demo needs JavaScript: the model, allocator and cost estimator all run locally in your browser. No data is sent anywhere.</p></noscript>
 
 <section class="card" id="allocator" aria-labelledby="allocator-h">
 <h2 id="allocator-h">How it works</h2>
 <ol>
-<li>A tiny explainable model (29 features), trained on 14,993 real PetFinder starter profiles, estimates long-stay risk in your browser from listing features plus breed/state/colour historical long-stay rates (unknown categories fall back to the overall prior). No server, no black-box LLM in the money path.</li>
+<li>A tiny explainable model (29 features), trained on 14,993 real PetFinder starter profiles, estimates long-stay risk in your browser from listing features plus breed/state/colour historical long-stay rates (unknown categories fall back to the overall prior). Attach the first listing photo and a MobileNetV2 image embedding, computed on your device, feeds the fused model (AUC 0.6999/0.7668 vs 0.6804/0.7452 tabular-only); the photo is never uploaded. No server, no black-box LLM in the money path.</li>
 <li>Donors fund a shared matching pool (simulated checkout here).</li>
-<li>A fairness-capped allocator spreads it across shelters: urgent, overlooked pets first; no shelter captures the pool, and no pet receives more than its stated care need.</li>
+<li>A fairness-capped allocator spreads it across shelters: urgent, overlooked pets first (serious-health pets get a disclosed 1.25× priority weight); no shelter captures the pool, and no pet receives more than its stated care need.</li>
+<li><b>60-second judge path:</b> click “Allocate fairly” below → attach a photo in “Try the model” → download a share card → check “Evidence, honestly”.</li>
 </ol>
 <div class="formgrid">
 <div><label for="pool">Matching pool (RM)</label><input id="pool" type="number" value="1000" min="0" step="10" inputmode="decimal"></div>
@@ -99,11 +113,12 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 <div><button type="button" id="tryBtn">Estimate risk</button></div>
 </div>
 <p id="tryout" role="status" aria-live="polite"></p>
-<p class="small">Breed, state and colour history also feed the shipped model (target-encoded rates from real listings), but this demo has no breed/state/colour label mapping, so the form scores those three features at the overall prior (log-count 0). Production listings carry the real category IDs.</p>
+<p class="small">The form assumes vaccinated/dewormed/sterilised = yes and average size/fur; production listings carry the real values. Breed, state and colour history also feed the shipped model (target-encoded rates from real listings), but this demo has no breed/state/colour label mapping, so the form scores those three features at the overall prior (log-count 0). Production listings carry the real category IDs.</p>
 <p class="small">Photo coach (from 9,912 Pawpularity profiles): photo metadata alone does not predict popularity (CV RMSE 20.594 vs 20.591 mean baseline) — so we do <b>not</b> sell a fake photo score. We prompt for the basics shelters control: add photos (0-photo pets had a 72.4% long-stay rate vs 47.1% with 3–5 photos), a clear face, no blur, and a fuller description. Image scoring is now live above: attach the first listing photo and a MobileNetV2 embedding (Apache-2.0, 14 MB, lazy-loaded only when you pick a photo; the photo never leaves your device) feeds the fused model — AUC 0.6999/0.7668 vs 0.6804/0.7452 tabular-only, same folds (see Evidence). Pawpularity image scoring still needs the Kaggle-hosted photos.</p>
 </section>
 
 <h2 id="spotlight">Spotlight pets <span class="small">(illustrative profiles, scored live by the real trained model)</span></h2>
+<p id="sponsorStatus" role="status" aria-live="polite"></p>
 <section id="pets" class="grid" aria-label="Spotlight pet cards"></section>
 
 <section class="card" id="share" aria-labelledby="share-h">
@@ -164,15 +179,15 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 </table>
 </div>
 <p>New-shelter check (rescuer-grouped 5-fold CV, no rescuer in both train and test — the cold-start case for a shelter the model has never seen): AUC <b>0.6759</b> long-stay / <b>0.7385</b> slowest, vs 0.6585 / 0.7123 for the previous page model on the same grouped folds (Δ +0.017 / +0.026; paired cluster-bootstrap 95% CIs over rescuers exclude zero). Grouped log loss 0.6453 / 0.5194, Brier 0.2267 / 0.1720, top-decile rates 78.4% (1.58×) / 62.0% (2.22×). Breed history is the main gain; text hand-features were tested and not shipped (they bought slowest-only ranking at 35 extra features).</p>
-<p>Pawpularity photo metadata alone (12 binary labels + interactions, n = 9,912): CV RMSE <b>20.594</b> vs mean baseline <b>20.591</b> — a negative result. We therefore ship no metadata photo score; image-embedding scoring is the premium roadmap. Image embeddings improve adoption ranking and are now shipped in the Try-the-model form: fusing the 29-feature model with a 32-PC MobileNetV2 first-photo embedding reaches AUC <b>0.6999</b> long-stay / <b>0.7668</b> slowest on all 14,993 profiles, Δ +0.020/+0.022 over tabular-only on identical folds (paired bootstrap 95% CIs +0.015…+0.024 / +0.017…+0.026, exclude zero); photographed-only AUC 0.6973/0.7627. The photo is embedded on-device (ONNX Runtime Web, model lazy-loaded in 3 chunks from this site, ~19 MB base64) and never uploaded; without a photo the tabular model above is the fallback, so demo pets are unchanged. Pawpularity image RMSE is not yet measured — its photos are Kaggle-login gated locally.</p>
+<p>Pawpularity photo metadata alone (12 binary labels + interactions, n = 9,912): CV RMSE <b>20.594</b> vs mean baseline <b>20.591</b> — a negative result. We therefore ship no metadata photo score. Image embeddings do improve adoption ranking and are shipped in the Try-the-model form: fusing the 29-feature model with a 32-PC MobileNetV2 first-photo embedding reaches AUC <b>0.6999</b> long-stay / <b>0.7668</b> slowest on all 14,993 profiles, Δ +0.020/+0.022 over tabular-only on identical folds (paired bootstrap 95% CIs +0.015…+0.024 / +0.017…+0.026, exclude zero); photographed-only AUC 0.6973/0.7627. The photo is embedded on-device (ONNX Runtime Web, model lazy-loaded in 3 chunks from this site, ~19 MB base64) and never uploaded; without a photo the tabular model above is the fallback, so demo pets are unchanged. Leakage protocol: breed/state/colour target encoding is inner-out-of-fold and the image PCA is fit on training folds only, so no pet is scored by statistics from itself. Pawpularity image RMSE is not yet measured — its photos are Kaggle-login gated locally.</p>
 
 <h3>Calibration</h3>
-<p>Brier scores above (stratified 0.2254 long-stay, 0.1702 slowest) summarise probability accuracy, but a reliability curve is the honest check before quoting a pet's percentage to donors.</p>
-<p>Calibration of the shipped model (rescuer-grouped folds): ECE(10 bins) <b>0.020</b> long-stay / <b>0.013</b> slowest — slightly worse on long-stay than the previous page model (0.015 / 0.012), the honest cost of the breed-history gain. Platt scaling was tested nested on this model and does <b>not</b> fix it (grouped log loss unchanged 0.6453 / 0.5194, ECE 0.020→0.022 long-stay), so no Platt layer is shipped and no calibration gain is claimed; an earlier Platt result (small logloss gain) applied only to the offline enhanced LightGBM, never to this page model. Isotonic likewise lowered ECE but worsened logloss/Brier/AUC in the audit, so it is not used. Full reliability tables: docs/CALIBRATION_FAIRNESS.md and docs/POLISH_MODEL_AB.md.</p>
+<p>Brier scores summarise probability accuracy — fused model 0.2196 long-stay / 0.1644 slowest, tabular-only 0.2254 / 0.1702 (stratified 5-fold CV, same folds) — but a reliability check is the honest test before quoting a pet's percentage to donors. On those folds the fused model's ECE (10 equal-count bins) is 0.0119 long-stay / 0.0090 slowest, better than tabular-only (0.0193 / 0.0129), with log loss 0.6294 / 0.4986 vs 0.6421 / 0.5144: the first-photo embedding improves calibration as well as ranking. The largest single decile gap is 0.0368 (long-stay, mid-range) / 0.0268 (slowest, top decile), so percentages are shown as estimates, not promises. The fused model runs only when a photo is attached (embedded on-device, never uploaded); without a photo — including the demo pets, which carry no photo file — the tabular model is the fallback. Measured on that shipped path (fused with photo, tabular without), ECE is 0.0119 / 0.0090 and AUC 0.6994 / 0.7663.</p>
+<p>New-shelter calibration (rescuer-grouped folds, no rescuer in both train and test) has so far been measured for the tabular model only: ECE 0.020 long-stay / 0.013 slowest. A grouped-fold re-audit of the fused model is still pending, so the stratified fused numbers above should not be read as expected calibration for a shelter the model has never seen. No Platt or isotonic layer is shipped; earlier calibration-layer results applied to offline audit models, not to this page model. Full reliability tables: docs/FAIRNESS_CALIBRATION_FUSED.md.</p>
 
 <h3>Fairness</h3>
-<p>Observed long-stay base rates already differ by group (dogs 53.7% vs cats 45.1%; age ≤2 months 38.9%, 6–24 months 62.4%, &gt;60 months 58.2%; serious health issues 73.5% vs healthy 49.5%). Base-rate gaps are why the allocator caps each shelter's share and ranks by need-adjusted risk — but that is a design choice, not yet a measured fairness result.</p>
-<p>Fairness audit (previous page model; re-audit on the shipped 29-feature model pending): dogs are 54.2% of listings but 76.7% of the top risk decile (selection rate 14.1% vs cats 5.1%); a simulated 80% species floor cuts dog share to 63.4% at only 0.6pp realised-rate cost. Serious-health pets are under-scored (mean prediction 0.630 vs 0.735 base rate, n=34) — mitigated by a health channel/human review, not by tuning on 34 rows. A 2% per-rescuer allocator cap is near-free (coverage 742→771 rescuers, no realised-rate loss). Young kittens get a 10–20% exploration slot against feedback loops.</p>
+<p>Observed long-stay base rates already differ by group (dogs 53.6% vs cats 45.1%; age ≤2 months 38.9%, 13–24 months 62.7%, >60 months 58.2%; serious health issues 74% vs healthy 49.5%), so a need-based ranking will not select groups in population proportion. We audit whether it goes further than need — and in one place it does. Fairness re-audit on the shipped fused model (stratified OOF predictions): dogs are 54.2% of listings but 81.5% of the long-stay top risk decile (selection rate 15.0% of dogs vs 4.0% of cats; 83.2% dog share on the shipped photo/tabular path). Within each species the model is well calibrated (mean prediction within 0.3pp of the base rate), so this is concentration, not within-group mis-scoring — but concentration is exactly what the allocator must bound. In simulation over 1,499 spotlight slots, an 80% species floor (reserving 80% of each species' population-proportional share) cuts dog share to 63.4% at a 0.4pp realised-rate cost on fused predictions (0.7pp on the shipped path), and a 2% per-rescuer cap (max 30 of 1,499 slots) widens coverage from 904 to 918 rescuers at 0.3pp. Neither safeguard is free; both are cheap, and we disclose the cost.</p>
+<p>Serious-health pets are not under-scored by this model: mean prediction 0.740 vs a 0.735 base rate, with 19 of 34 in the top risk decile. That group is tiny (n=34; base-rate 95% CI 57%–85%), so a health channel with human review stays in the design as insurance, not as a fix for a measured bias, and we do not tune on 34 rows. Two honest costs remain. Young pets (≤2 months) are 39.9% of listings but 5.5% of the top decile, so 10–20% of spotlight slots are reserved for exploration/rotation against a feedback loop that starves kittens and puppies of exposure until they become long-stay. And because gender and fee are deliberately not model features, those slices are less well calibrated (e.g. fee RM51–150 pets are under-predicted by 6.5pp on long-stay) — the price of keeping proxies out, disclosed rather than hidden. Pets without a photo are the neediest slice (72% long-stay) and get the tabular fallback, which is why the demo prompts for a first photo. Full slice tables and simulations: docs/FAIRNESS_CALIBRATION_FUSED.md.</p>
 <p class="small">Coefficients are associational (e.g. sterilised/vaccinated status is confounded with age and rescue channel; the breed/state/colour target encodings are historical group rates, not a judgement on an individual pet, and unknown categories score at the overall prior). Reasons shown to shelters cite only controllable listing factors plus age/health — never causal advice such as “sterilising slows adoption”.</p>
 
 <h3>Cost</h3>
@@ -209,9 +224,17 @@ footer{background:#3b2416;color:#fff;padding:20px;margin-top:24px}
 </div>
 </section>
 
+<section class="card" id="faq"><h2 id="faq-h">Questions a sceptical donor would ask</h2>
+<details><summary>Is any real money moving here?</summary><p>No. Payments are simulated, demo pets are illustrative, and no pilot has run. Production would use a licensed payment provider and verified shelter payouts; the platform never holds card data.</p></details>
+<details><summary>Why fund the highest-risk pets instead of the cutest?</summary><p>Because cuteness already wins donations. In an out-of-fold backtest, risk-first allocation sent 81.6% of funds to pets that actually waited 31+ days and 69.6% to the 90+ group (30.4% to no-photo pets), versus 31.8%/5.4% funding lowest-risk pets first. Risk labels frame urgency, never a pet's worth.</p></details>
+<details><summary>Does the model just favour dogs?</summary><p>Dogs are 54.2% of listings but 81.5% of the top risk decile, because dogs genuinely wait longer (53.7% vs 45.1% long-stay). Within-species calibration is good; a species floor is audited pilot configuration, disclosed in Evidence, not yet live code.</p></details>
+<details><summary>What happens to my photo?</summary><p>It is embedded on your device and never uploaded. The only external request is the ONNX Runtime library from a public CDN, loaded only when you attach a photo. If scoring fails, the tabular model answers instead.</p></details>
+<details><summary>Can a shelter game its care need?</summary><p>Stated needs are capped per pet and, in the pilot design, audited against invoices; duplicate-pet checks, velocity limits and a human review queue sit before any payout.</p></details>
+<details><summary>What does it cost to run?</summary><p>Static hosting plus in-browser inference: RM0 infrastructure per 1,000 users inside free tiers in the stated scenario, 3.00% total cost share dominated by payment fees. Human review is the real cost and is measured in the pilot, not assumed away.</p></details>
+</section>
 </main>
 <footer><div class="wrap">
-<p class="small" style="color:#f3e2d3">Second Chance Spotlight — demo for the PetFinder.my AI Fur Good hackathon. Static page, no API keys, simulated payments; the only external request is the ONNX Runtime library from a public CDN, loaded only if you attach a photo (photo itself never leaves your device). Model metrics from real starter data (see Evidence); image/calibration/fairness audits are measured and summarised in Evidence; live URL is added at deployment.</p>
+<p class="small" style="color:#f3e2d3">Second Chance Spotlight — demo for the PetFinder.my AI Fur Good hackathon. Static page, no API keys, simulated payments; the only external request is the ONNX Runtime library from a public CDN, loaded only if you attach a photo (photo itself never leaves your device). Model metrics from real starter data (see Evidence); image/calibration/fairness audits are measured and summarised in Evidence; this page is the live demo.</p>
 </div></footer>
 
 <script>
@@ -334,7 +357,7 @@ function allocate(){
  $("impact").textContent="Impact sketch: RM"+pool.toFixed(0)+" pool → "+helped+
   " overlooked pets funded toward care; static hosting + in-browser inference keeps marginal infrastructure cost near zero (see the cost estimator below).";
 }
-function sponsor(i){alert("Simulated sponsorship for "+pets[i].name+". No real charge. Production opens a licensed payment checkout.")}
+function sponsor(i){$("sponsorStatus").textContent="Simulated sponsorship for "+pets[i].name+" — no real charge. Production opens a licensed payment checkout; funds go to the fairness-capped pool, not around it.";$("sponsorStatus").scrollIntoView({block:"nearest"})}
 function tryPet(){
  const p={type:+$("f_type").value,age:clampNum($("f_age").value,0,300),
   photo:clampNum($("f_photo").value,0,30),words:clampNum($("f_words").value,0,2000),
@@ -385,9 +408,12 @@ function loadOrt(){
   s.onerror=function(){reject(new Error("could not load ONNX Runtime from CDN"))};
   document.head.appendChild(s);
  });
+ ortSessionPromise.catch(function(){ortSessionPromise=null});
  return ortSessionPromise;
 }
 function embedPhoto(file){
+ if(file.size>25*1024*1024)return Promise.reject(new Error("photo over 25 MB"));
+ if(file.type&&file.type.indexOf("image/")!==0)return Promise.reject(new Error("not an image file"));
  return Promise.all([loadOrt(),createImageBitmap(file)]).then(function(res){
   const session=res[0],bmp=res[1];
   const scale=256/Math.min(bmp.width,bmp.height);
@@ -446,14 +472,18 @@ function selectSharePet(i,scroll){
 }
 function copyShareText(){
  const ta=$("shareText"),done=function(){$("shareStatus").textContent="Post text copied — paste it anywhere."};
+ const fallback=function(){ta.focus();ta.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  if(ok)done();else $("shareStatus").textContent="Copy was blocked by the browser — the text is selected, press Ctrl/Cmd+C."};
  if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand("copy");done()});
- }else{ta.select();document.execCommand("copy");done()}
+  navigator.clipboard.writeText(ta.value).then(done,fallback);
+ }else fallback();
 }
 function downloadCard(){
  const p=pets[+$("sharePet").value];
  drawCard(p);
  $("cardCanvas").toBlob(function(blob){
+  if(!blob){$("shareStatus").textContent="Card image could not be generated in this browser — copy the post text instead.";return}
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download="spotlight-"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";
